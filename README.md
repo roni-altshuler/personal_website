@@ -1,19 +1,19 @@
 # Roni Altshuler
 
-[Personal website](https://www.ronialtshuler.com) for my work in experimental immunology and computational biology. I’m a PhD candidate in the Ron-Harel Lab at the Technion.
+[Personal website](https://www.ronialtshuler.com) for my work in experimental immunology and computational biology. I’m a second-year PhD student in the Ron-Harel Lab at the Technion.
 
-- [Research & Experience](https://www.ronialtshuler.com/research) covers my current methods, doctoral candidacy and earlier roles in genomics, imaging and gene editing.
-- [Software Projects](https://www.ronialtshuler.com/projects) links to seven public repositories, their methods and the last published demos. The source can be ahead of the website. [Baseline Tennis Predictor](https://roni-altshuler.github.io/tennis_predictor/) uses fictional players and ratings.
+- [Research & Experience](https://www.ronialtshuler.com/research) covers my current methods and earlier roles in genomics, imaging and gene editing.
+- [Software Projects](https://www.ronialtshuler.com/projects) links to seven public GitHub repositories and summarizes their methods and limitations. [Tennis Predictor](https://github.com/roni-altshuler/tennis_predictor) uses fictional players and ratings. It has no real-world accuracy record.
 - [About](https://www.ronialtshuler.com/about) covers my education, research skills and interests outside of research.
 - [Contact](https://www.ronialtshuler.com/contact) includes email, LinkedIn and GitHub.
 
 ## Running locally
 
-Use Node.js 22 or newer. Run `npm ci` and `npm run dev`. The site uses Next.js App Router, React, locally hosted Inter and system serif headings. A single light palette combines off-white, graphite and deep teal. Cards remain still. Links, buttons and focus outlines provide feedback without pointer tracking.
+Use Node.js 22 or newer. Run `npm ci` and `npm run dev`. The site uses Next.js App Router, React, locally hosted Inter and system serif headings. The light palette combines cream, slate, indigo and lavender. Cards remain still. Links, buttons and focus outlines provide feedback without pointer tracking.
 
 ## Content and privacy
 
-Edit the public content in `src/data/`. Update `repositories.js` at an intentional release after checking each GitHub repository and deployed demo independently. Stars open GitHub’s public stargazer list as JSON. The cards and `/api/github` share a dated snapshot. Neither requires API credentials or fetches GitHub data at runtime. The original institutional artwork and approved portrait remain local site assets.
+Edit the public content in `src/data/`. Update `repositories.js` at an intentional release after checking each repository and its public documentation. The cards and `/api/github` share static public metadata. Neither requires API credentials or fetches GitHub data at runtime. The institutional artwork, portrait and decorative scientific illustrations are local assets.
 
 [Content sources](docs/content-sources.md) describes the public research boundary. Publications, a CV download and unpublished research materials are absent. Earlier education, skills and experience URLs redirect to their current sections.
 

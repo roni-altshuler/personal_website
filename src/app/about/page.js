@@ -10,24 +10,24 @@ export default function AboutPage() {
       <header className="page-header">
         <h1>About Me</h1>
         <p className="lead">
-          I’m Roni Altshuler, a biomolecular engineer, bioinformatician, and PhD
-          candidate in the Ron-Harel Lab at the Technion.
+          I’m Roni Altshuler, a second-year PhD student in the Ron-Harel Lab at
+          the Technion. I combine experimental immunology with computational biology.
         </p>
       </header>
 
       <section className="prose" aria-labelledby="about-motivation">
         <h2 id="about-motivation">What Brought Me Here</h2>
         <p>
-          Watching friends face cancer led me to study biomolecular engineering
-          and bioinformatics at UC Santa Cruz. After working in genomics at
-          Chan Zuckerberg Biohub, I joined the Ron-Harel Lab at the Technion to
-          study immunometabolism and aging.
+          Watching friends face cancer led me to study <strong>Biomolecular Engineering</strong> and{' '}
+          <strong>Bioinformatics</strong> at UC Santa Cruz. After working in genomics at
+          Chan Zuckerberg Biohub, I joined the <strong>Immunometabolism &amp; Aging</strong> Lab
+          at the Technion.
         </p>
         <p>
-          I work across experimental biology and computation. My experience
+          I work at the bench and write code to analyze the data. My lab experience
           includes stromal cell and T-cell culture, flow cytometry, immunofluorescence,
-          and confocal microscopy, alongside gene editing, sequencing, and
-          computational workflows for single-cell and spatial transcriptomics.
+          confocal microscopy, gene editing and sequencing. I also build analysis
+          workflows for <strong>single-cell and spatial transcriptomics</strong>.
         </p>
         <p>
           I’ve played soccer my whole life and I’m a huge fan of the game. I also
@@ -52,7 +52,6 @@ export default function AboutPage() {
                 <OrganizationLogo entry={entry} />
               </div>
               <p>{entry.summary}</p>
-              {entry.milestone && <p className="milestone">{entry.milestone}</p>}
               {entry.id === 'technion-phd' && <Link className="text-link" href="/research#technion-phd">Current research <Icon /></Link>}
               {entry.id === 'ucsc-ms' && <Link className="text-link" href="/research#ucsc-genomics">Master’s research <Icon /></Link>}
             </article>

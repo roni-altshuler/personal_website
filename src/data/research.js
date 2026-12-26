@@ -7,14 +7,14 @@ export const RESEARCH = [
     area: 'education',
     title: 'Technion, Israel Institute of Technology',
     subtitle: 'PhD in Biology',
-    role: 'PhD Candidate, Ron-Harel Lab',
+    role: 'Second-year PhD student, Ron-Harel Lab',
     date: 'Since 2025',
     logo: '/logo/Technion_logo.svg',
     logoAlt: 'Technion Logo',
-    link: 'https://ronharellab.technion.ac.il/',
+    link: 'https://biology.technion.ac.il/en/member/ron-harel/',
+    linkLabel: 'Noga Ron-Harel’s Technion faculty profile',
     summary:
-      'I study lymph node stromal biology in mouse models in the ImmunoMetabolism & Aging Lab at the Technion. My work combines experimental immunology with computational biology.',
-    milestone: 'I presented my doctoral proposal to my committee and passed the candidacy exam in November 2026.',
+      'I study lymph node stromal biology in mouse models in the Immunometabolism & Aging Lab at the Technion. My work combines experimental immunology with computational biology.',
     bullets: [
       'I design experimental workflows that connect microscopy and molecular data with reproducible quantitative analysis.',
       'My laboratory skills include primary tissue and cell isolation and enrichment, stromal cell and T-cell co-culture, flow cytometry, immunofluorescence and confocal microscopy.',
@@ -31,6 +31,7 @@ export const RESEARCH = [
     logo: '/logo/CZ-Biohub-SF-Color-RGB.png',
     logoAlt: 'CZ Biohub SF Logo',
     link: 'https://biohub.org/genomics/',
+    linkLabel: 'Visit Biohub Genomics',
     summary:
       'Built image analysis tools and contributed to single cell genomics and sequencing workflows at Chan Zuckerberg Biohub San Francisco.',
     bullets: [
@@ -50,6 +51,7 @@ export const RESEARCH = [
     logo: '/logo/GenomicsInstitute.png',
     logoAlt: 'UCSC Genomics Institute Logo',
     link: 'https://cglgenomics.ucsc.edu/',
+    linkLabel: 'Visit UCSC Computational Genomics Lab',
     summary:
       'Combined image segmentation and spatial gene expression analysis in a human breast cancer model for my master’s research.',
     bullets: [
@@ -81,6 +83,7 @@ export const RESEARCH = [
     logo: '/logo/CRISPR Therapeutics_idsoX7FvVl_1.svg',
     logoAlt: 'CRISPR Therapeutics Logo',
     link: 'https://crisprtx.com/focus-areas/crispr-x',
+    linkLabel: 'Visit CRISPR Therapeutics',
     summary:
       'Completed two consecutive internships at CRISPR Therapeutics studying targeted DNA integration and CAR T-cell optimization.',
     bullets: [

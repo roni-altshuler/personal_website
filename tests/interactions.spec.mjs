@@ -49,10 +49,10 @@ test('motion preferences stop transitions without removing focus or hover cues',
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(card).toHaveCSS('transition-duration', '0s');
   await checkStaticCue(page, card);
-  await card.locator('.project-evidence a').focus();
+  await page.getByRole('link', { name: 'GitHub profile' }).focus();
   await page.keyboard.press('Tab');
-  await expect(card.locator('.repo-meta a')).toBeFocused();
-  await expect(card.locator('.repo-meta a')).toHaveCSS('outline-style', 'solid');
+  await expect(card.getByRole('link')).toBeFocused();
+  await expect(card.getByRole('link')).toHaveCSS('outline-style', 'solid');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(card).not.toHaveCSS('transition-duration', '0s');
   await expect(card).toHaveCSS('transform', 'none');

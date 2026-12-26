@@ -22,7 +22,7 @@ export default function Home() {
     <div className="page-shell home-shell">
       <section className="hero" aria-labelledby="intro-title">
         <div className="hero-copy">
-          <p className="hero-status"><span aria-hidden="true" />PhD Candidate · Technion</p>
+          <p className="hero-status"><span aria-hidden="true" />Second-year PhD student · Technion</p>
           <HeroHeadline />
           <p className="hero-discipline">Biomolecular Engineer &amp; Bioinformatician</p>
           <p className="lead">

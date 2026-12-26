@@ -4,15 +4,15 @@ The website presents research experience, education, methods, and public softwar
 
 ## Research and Biography
 
-Employment and education history are maintained in `src/data/research.js`. Roni presented his proposal and passed the doctoral candidacy exam in November 2026. The current role is PhD candidate in the Ron-Harel Lab at the Technion. The public summary describes methods and training. Earlier spatial work is distinguished from current doctoral work. Keep research questions, proposed experiments, slides, unpublished results and interpretations private.
+Employment and education history are maintained in `src/data/research.js`. Roni is a second-year PhD student in the Ron-Harel Lab at the Technion. The public summary describes methods and training. Earlier spatial work is distinguished from current doctoral work. Keep research questions, proposed experiments, slides, unpublished results and interpretations private.
 
 Research entries describe individual contributions and methods. Quantitative performance claims require a supporting public source and enough evaluation context to explain them. The master's research is presented as exploratory analysis of a single public breast tumor specimen. No unpublished research figures, protocols, experimental conditions, raw data, or participant information are served.
 
 ## Public Software
 
-Project descriptions and links are maintained in `src/data/projects.js` and supported by the linked public repositories. Evaluation links explain the current evidence and limitations. Gridiron includes NFL and college football. Historical evaluations and saved predictions are separate. Baseline Tennis Predictor uses fictional inputs. GitHub counts and release labels describe the snapshot in `src/data/repositories.js`.
+Project descriptions and links are maintained in `src/data/projects.js`. Each repository’s README documents the methods and any reported figures. Gridiron includes NFL and college football. Historical evaluations and saved predictions are separate. March Lab distinguishes actual matchups from advancing earlier picks through a bracket. Tennis Predictor uses synthetic data only. GitHub counts and push dates come from `src/data/repositories.js`.
 
-The prior screenshot collection remains archived with its provenance in `public/projects/README.md`. Cards now use a GitHub mark and text. Research methods use decorative line icons.
+The prior screenshot collection remains archived with its provenance in `public/projects/README.md`. Cards use a GitHub mark and text. The four AI-generated images in `public/illustrations/` are decorative. The screen depicts synthetic clusters. None of these illustrations represents a research figure, experiment or actual dataset.
 
 ## Website Portrait
 

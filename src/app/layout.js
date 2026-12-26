@@ -18,7 +18,7 @@ const display = localFont({
 });
 
 const SITE_DESCRIPTION =
-  'Roni Altshuler is a biomolecular engineer, bioinformatician and PhD candidate at the Technion studying immunometabolism and aging. Explore research experience, software and contact details.';
+  'Roni Altshuler is a second-year PhD student at the Technion studying immunometabolism and aging through experimental immunology and computational biology.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
