@@ -1,7 +1,6 @@
 import localFont from 'next/font/local';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import CardInteractions from '../components/CardInteractions';
 import '../styles/globals.css';
 import '../styles/organizations.css';
 import '../styles/motion.css';
@@ -19,7 +18,7 @@ const display = localFont({
 });
 
 const SITE_DESCRIPTION =
-  'Roni Altshuler is a biomolecular engineer and bioinformatician, PhD student at the Technion. Research in immunometabolism and aging through cell culture, microscopy, and single cell and spatial transcriptomics.';
+  'Roni Altshuler is a biomolecular engineer, bioinformatician and PhD candidate at the Technion studying immunometabolism and aging. Explore research experience, software and contact details.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -63,7 +62,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#f8f7f3',
   colorScheme: 'light',
 };
 
@@ -72,7 +71,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/portraits/roni-altshuler-face-refined.webp`,
+  image: `${SITE_URL}/portraits/roni-altshuler-profile.webp`,
   jobTitle: ROLE,
   description: SITE_DESCRIPTION,
   knowsAbout: [
@@ -104,7 +103,6 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
-        <CardInteractions />
         <Analytics />
         <SpeedInsights />
       </body>

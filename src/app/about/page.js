@@ -1,3 +1,4 @@
+import Icon from "../../components/Icon";
 import Link from 'next/link';
 import OrganizationLogo from '../../components/OrganizationLogo';
 import { educationEntries } from '../../data/research';
@@ -10,7 +11,7 @@ export default function AboutPage() {
         <h1>About Me</h1>
         <p className="lead">
           I’m Roni Altshuler, a biomolecular engineer, bioinformatician, and PhD
-          student in the Ron-Harel Lab at the Technion.
+          candidate in the Ron-Harel Lab at the Technion.
         </p>
       </header>
 
@@ -26,20 +27,22 @@ export default function AboutPage() {
           I work across experimental biology and computation. My experience
           includes stromal cell and T-cell culture, flow cytometry, immunofluorescence,
           and confocal microscopy, alongside gene editing, sequencing, and
-          computational workflows for single cell and spatial transcriptomics.
+          computational workflows for single-cell and spatial transcriptomics.
         </p>
         <p>
-          Outside the lab, I race endurance events and have played soccer my whole
-          life. I also build software to explore my interests in sports and music.
+          I’ve played soccer my whole life and I’m a huge fan of the game. I also
+          train for endurance events, go to the gym and build software around
+          sports and music. I like to spend a free afternoon hiking, relaxing
+          at the beach or trying a new coffee shop.
         </p>
-        <Link className="text-link" href="/projects">Explore my software projects <span aria-hidden="true">→</span></Link>
+        <Link className="text-link" href="/projects">Explore my software projects <Icon /></Link>
       </section>
 
       <section id="education" className="content-section" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
         <div className="timeline">
           {educationEntries().map((entry) => (
-            <article data-motion-card={entry.id === "ucsc-bs" ? undefined : "subtle"} className="timeline-entry surface-card" key={entry.id}>
+            <article className="timeline-entry surface-card" key={entry.id}>
               <div className="organization-entry-heading">
                 <div>
                   <p className="eyebrow">{entry.date}</p>
@@ -49,8 +52,9 @@ export default function AboutPage() {
                 <OrganizationLogo entry={entry} />
               </div>
               <p>{entry.summary}</p>
-              {entry.id === 'technion-phd' && <Link className="text-link" href="/research#technion-phd">Current research <span aria-hidden="true">→</span></Link>}
-              {entry.id === 'ucsc-ms' && <Link className="text-link" href="/research#ucsc-genomics">Master’s research <span aria-hidden="true">→</span></Link>}
+              {entry.milestone && <p className="milestone">{entry.milestone}</p>}
+              {entry.id === 'technion-phd' && <Link className="text-link" href="/research#technion-phd">Current research <Icon /></Link>}
+              {entry.id === 'ucsc-ms' && <Link className="text-link" href="/research#ucsc-genomics">Master’s research <Icon /></Link>}
             </article>
           ))}
         </div>
@@ -60,7 +64,7 @@ export default function AboutPage() {
         <h2 id="skills-heading">Research Skills</h2>
         <div className="content-grid">
           {SKILLS.map((skill) => (
-            <article data-motion-card="subtle" className="surface-card" key={skill.pillar}>
+            <article className="surface-card" key={skill.pillar}>
               <h3>{skill.pillar}</h3>
               <p>{skill.description}</p>
               <ul className="tag-list" aria-label={`${skill.pillar} tools`}>
@@ -68,7 +72,7 @@ export default function AboutPage() {
               </ul>
               <ul>
                 {skill.evidence.map((evidence) => (
-                  <li key={evidence.href}><Link className="text-link" href={evidence.href}>{evidence.label} <span aria-hidden="true">→</span></Link></li>
+                  <li key={evidence.href}><Link className="text-link" href={evidence.href}>{evidence.label} <Icon /></Link></li>
                 ))}
               </ul>
             </article>

@@ -5,7 +5,7 @@ export const SKILLS = [
     pillar: 'Single Cell & Spatial Analysis',
     icon: 'fa-dna',
     items: ['Python', 'R', 'Scanpy', 'Squidpy', 'AnnData', 'Jupyter'],
-    description: 'Cell annotation, clustering, and spatial gene expression analysis in breast tumor imaging and immune cell research.',
+    description: 'I use quality control, cell annotation and clustering for single-cell data. My previous spatial work focused on gene expression in breast tumor imaging.',
     evidence: [
       { label: 'Current PhD research', href: '/research#technion-phd' },
       { label: 'Master’s research', href: '/research#ucsc-genomics' },
@@ -24,8 +24,8 @@ export const SKILLS = [
   {
     pillar: 'Experimental Biology',
     icon: 'fa-flask',
-    items: ['Stromal Cell Culture', 'T-Cell Coculture', 'Flow Cytometry', 'Immunofluorescence', 'Confocal Microscopy', 'CRISPR/Cas9', 'FlowJo', 'qPCR', 'ddPCR'],
-    description: 'Cell isolation, culture, staining, and imaging in my PhD research, with earlier experience in gene editing and cellular assays for T-cell and CAR T research.',
+    items: ['Cell Isolation & Enrichment', 'Stromal Cell Culture', 'T-Cell Co-culture', 'Flow Cytometry', 'Immunofluorescence', 'Confocal Microscopy', 'CRISPR/Cas9', 'FlowJo', 'qPCR', 'ddPCR'],
+    description: 'I work with primary tissues and cells, flow cytometry and microscopy in my PhD. My earlier experience includes gene editing and cellular assays in T-cell and CAR T research.',
     evidence: [
       { label: 'PhD experimental research', href: '/research#technion-phd' },
       { label: 'CRISPR Therapeutics internships', href: '/research#internships' },

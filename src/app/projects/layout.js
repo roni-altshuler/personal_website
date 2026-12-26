@@ -1,7 +1,7 @@
 export const metadata = {
   title: 'Projects',
   description:
-    'Independent projects by Roni Altshuler: MotorsportVerse race forecasting, Hardwood NBA predictions, Pitchverse football forecasts, and SongAnalyzer music analysis.',
+    'Explore Roni Altshuler’s sports forecasting projects, synthetic tennis demo and music analysis tools. Try the published apps and read the source on GitHub.',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Projects · Roni Altshuler',

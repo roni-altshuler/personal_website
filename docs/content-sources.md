@@ -4,19 +4,19 @@ The website presents research experience, education, methods, and public softwar
 
 ## Research and Biography
 
-Employment and education history are maintained in `src/data/research.js`. The current role is PhD student in the Ron-Harel Lab at the Technion. Research descriptions cover cell culture, T-cell cocultures, microscopy, flow cytometry, and single cell and spatial analysis.
+Employment and education history are maintained in `src/data/research.js`. Roni presented his proposal and passed the doctoral candidacy exam in November 2026. The current role is PhD candidate in the Ron-Harel Lab at the Technion. The public summary describes methods and training. Earlier spatial work is distinguished from current doctoral work. Keep research questions, proposed experiments, slides, unpublished results and interpretations private.
 
 Research entries describe individual contributions and methods. Quantitative performance claims require a supporting public source and enough evaluation context to explain them. The master's research is presented as exploratory analysis of a single public breast tumor specimen. No unpublished research figures, protocols, experimental conditions, raw data, or participant information are served.
 
 ## Public Software
 
-Project descriptions and links are maintained in `src/data/projects.js` and supported by the linked public repositories. Evaluation links explain the current evidence and limitations. The Gridiron entry includes NFL game forecasting, season simulations, and the Forecast Lab.
+Project descriptions and links are maintained in `src/data/projects.js` and supported by the linked public repositories. Evaluation links explain the current evidence and limitations. Gridiron includes NFL and college football. Historical evaluations and saved predictions are separate. Baseline Tennis Predictor uses fictional inputs. GitHub counts and release labels describe the snapshot in `src/data/repositories.js`.
 
-Project screenshots and their provenance are documented in `public/projects/README.md`. The research methods illustrations are schematic, not experimental results.
+The prior screenshot collection remains archived with its provenance in `public/projects/README.md`. Cards now use a GitHub mark and text. Research methods use decorative line icons.
 
 ## Website Portrait
 
-The current approved portrait is `public/portraits/roni-altshuler-face-refined.webp`. Source photographs, earlier versions, and editing records remain local and are excluded from the repository.
+The current approved portrait is `public/portraits/roni-altshuler-profile.webp`. The approved portrait is encoded as WebP at its full dimensions. The homepage frames the top 1122 × 1224 pixels, keeping the hair and folded arms visible. The former public portrait remains available at its original path. Source photographs and editing records stay outside the repository.
 
 ## Maintenance
 

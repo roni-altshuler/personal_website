@@ -81,9 +81,9 @@ test("light mode stays fixed despite saved preferences and device color changes"
     await page.goto(route);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 247, 243)");
     await expect(page.getByLabel("Color theme")).toHaveCount(0);
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#ffffff");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f8f7f3");
   }
   await page.evaluate(() => localStorage.setItem("theme", "system"));
   await page.reload();
