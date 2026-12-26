@@ -335,8 +335,16 @@ test("student role, public research links and decorative images are consistent",
   for (const route of ["/", "/about", "/research"]) {
     await page.goto(route);
     const main = page.getByRole("main");
-    await expect(main).toContainText(/second-year PhD student/i);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /second-year PhD student/i);
+    const description = page.locator('meta[name="description"]');
+    if (route === "/") {
+      await expect(main).not.toContainText(/second[- ]year|Ron-Harel Lab, Technion, Israel/i);
+      await expect(description).not.toHaveAttribute("content", /second[- ]year/i);
+      await expect(page.locator(".hero-portrait figcaption")).toHaveCount(0);
+      await expect(page.locator(".hero-discipline")).toHaveText("Biomolecular Engineer & Bioinformatician");
+    } else {
+      await expect(main).toContainText(/second-year PhD student/i);
+      await expect(description).toHaveAttribute("content", /second-year PhD student/i);
+    }
     expect(await page.content()).not.toMatch(/candidacy|PhD candidate|doctoral proposal/i);
     if (route === "/") {
       for (const method of await page.locator(".research-methods li p").all()) {
@@ -348,9 +356,9 @@ test("student role, public research links and decorative images are consistent",
       for (const [index, image] of (await images.all()).entries()) {
         await image.scrollIntoViewIfNeeded();
         await expect(image).toHaveAttribute("alt", "");
-        await expect(image).toHaveAttribute("src", "/illustrations/" + names[index] + ".webp");
+        await expect(image).toHaveAttribute("src", "/illustrations/" + names[index] + ".svg");
         await expect(image).toHaveCSS("object-fit", "contain");
-        expect(await image.evaluate(async el => { await el.decode(); return el.naturalWidth; })).toBe(index ? 256 : 160);
+        expect(await image.evaluate(async el => { await el.decode(); return el.naturalWidth; })).toBe(96);
       }
     } else if (route === "/about") {
       await expect(main.locator("#about-motivation ~ p strong")).toHaveText([
@@ -360,5 +368,20 @@ test("student role, public research links and decorative images are consistent",
       await expect(page.locator("#ucsc-genomics a")).toHaveAttribute("href", "https://cglgenomics.ucsc.edu/");
       await expect(page.locator("#technion-phd a")).toHaveAccessibleName(/Ron-Harel’s Technion faculty profile/);
     }
+  }
+});
+
+test("editorial illustrations are local, decorative and uncropped", async ({ page }) => {
+  for (const [route, name] of [["/about", "workspace"], ["/research", "cells"], ["/contact", "letter"]]) {
+    await page.goto(route);
+    const image = page.locator('main img[src="/illustrations/' + name + '.svg"]');
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute("alt", "");
+    const difference = await image.evaluate(async element => {
+      await element.decode();
+      const bounds = element.getBoundingClientRect();
+      return Math.abs(bounds.height - bounds.width * element.naturalHeight / element.naturalWidth);
+    });
+    expect(difference).toBeLessThan(1);
   }
 });

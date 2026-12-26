@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ExternalLink from '../../components/ExternalLink';
 import Icon from "../../components/Icon";
 import Link from 'next/link';
@@ -26,13 +27,14 @@ function Contributions({ bullets }) {
 export default function ResearchPage() {
   return (
     <div className="page-shell">
-      <header className="page-header">
+      <header className="page-header illustrated-heading">
         <h1>Research & Experience</h1>
         <p className="lead">
           I combine experimental immunology and computational biology at the
           Technion. My earlier work spans single-cell genomics, spatial
           transcriptomics, image analysis and gene editing.
         </p>
+        <Image className="heading-art" src="/illustrations/cells.svg" alt="" width={420} height={216} unoptimized priority />
       </header>
 
       <div className="timeline">

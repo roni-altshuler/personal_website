@@ -18,7 +18,7 @@ const display = localFont({
 });
 
 const SITE_DESCRIPTION =
-  'Roni Altshuler is a second-year PhD student at the Technion studying immunometabolism and aging through experimental immunology and computational biology.';
+  'Roni Altshuler studies immunometabolism and aging at the Technion, combining experimental immunology, computational biology and bioinformatics.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

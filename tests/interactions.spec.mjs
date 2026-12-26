@@ -68,3 +68,33 @@ test('touch navigation stays usable without tilting the reading panels', async (
   await expect(card).toHaveCSS('transform', 'none');
   await expect(card.locator('a')).toBeVisible();
 });
+
+test('navigation uses one treatment and violet feedback without moving content', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Pointer and horizontal navigation are desktop controls.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await ready(page, '/');
+  const nav = page.locator('.desktop-nav a');
+  const styles = await nav.evaluateAll(links => links.map(link => {
+    const s = getComputedStyle(link);
+    return [s.padding, s.borderWidth, s.fontSize, s.fontWeight, s.backgroundColor, s.boxShadow];
+  }));
+  expect(styles).toHaveLength(4);
+  for (const style of styles) expect(style).toEqual(styles[0]);
+  const contact = page.locator('.desktop-nav a[href="/contact"]');
+  await expect(contact).toHaveCSS('border-width', '0px');
+  const before = await contact.boundingBox();
+  await contact.hover();
+  await expect(contact).toHaveCSS('background-color', 'rgb(236, 229, 255)');
+  await expect(contact).toHaveCSS('color', 'rgb(91, 44, 175)');
+  expect(await contact.boundingBox()).toEqual(before);
+  await page.mouse.move(1, 1);
+  await nav.nth(2).focus();
+  await page.keyboard.press('Tab');
+  await expect(contact).toBeFocused();
+  await expect(contact).toHaveCSS('outline-color', 'rgb(103, 56, 209)');
+  await expect(contact).toHaveCSS('outline-style', 'solid');
+  const button = page.locator('.hero-actions a').first();
+  await button.hover();
+  await expect(button).toHaveCSS('background-color', 'rgb(91, 44, 175)');
+  await expect(button).not.toHaveCSS('box-shadow', 'none');
+});
