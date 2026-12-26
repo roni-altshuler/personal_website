@@ -293,3 +293,72 @@ test("editor framing is allowed only on local preview hosts", async ({ request }
   expect(publicResponse.ok()).toBe(true);
   expect(publicResponse.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
 });
+
+test("web links open separately while navigation, anchors and email keep their default behavior", async ({ page }) => {
+  for (const route of routes) {
+    await page.goto(route);
+    const links = await page.locator("a[href]").evaluateAll(anchors => anchors.map(a => ({
+      href: a.href, target: a.target, rel: [...a.relList], description: a.getAttribute("aria-description"),
+      external: a.protocol !== "mailto:" && a.origin !== location.origin,
+    })));
+    expect(links.some(link => link.external)).toBe(true);
+    for (const link of links) {
+      if (link.external) {
+        expect(link.href).toMatch(/^https:\/\//);
+        expect(link.target, link.href).toBe("_blank");
+        expect(link.rel, link.href).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
+        expect(link.description).toBe("Opens in a new tab");
+      } else {
+        expect(link.target, link.href).toBe("");
+      }
+    }
+  }
+});
+
+test("a project opens its GitHub landing page without an opener or referrer", async ({ context, page }) => {
+  const url = "https://github.com/roni-altshuler/tennis_predictor";
+  // Exercise the browser's new-tab behavior without making CI depend on GitHub.
+  await context.route("https://github.com/**", route => route.fulfill({ contentType: "text/html", body: "<title>Repository</title>" }));
+  await page.goto("/projects");
+  const button = page.getByRole("link", { name: "View on GitHub, Tennis Predictor" });
+  const popup = page.waitForEvent("popup");
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await button.tap();
+  else await button.press("Enter");
+  const repo = await popup;
+  await expect(repo).toHaveURL(url);
+  expect(await repo.evaluate(() => window.opener === null && document.referrer === "")).toBe(true);
+  await repo.close();
+  await expect(page).toHaveURL(/\/projects$/);
+});
+
+test("student role, public research links and decorative images are consistent", async ({ page }) => {
+  for (const route of ["/", "/about", "/research"]) {
+    await page.goto(route);
+    const main = page.getByRole("main");
+    await expect(main).toContainText(/second-year PhD student/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /second-year PhD student/i);
+    expect(await page.content()).not.toMatch(/candidacy|PhD candidate|doctoral proposal/i);
+    if (route === "/") {
+      for (const method of await page.locator(".research-methods li p").all()) {
+        expect(await method.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      }
+      const images = page.locator(".brand, .method-symbol");
+      await expect(images).toHaveCount(4);
+      const names = ["dna", "cell-culture", "microscope", "data-analysis"];
+      for (const [index, image] of (await images.all()).entries()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toHaveAttribute("alt", "");
+        await expect(image).toHaveAttribute("src", "/illustrations/" + names[index] + ".webp");
+        await expect(image).toHaveCSS("object-fit", "contain");
+        expect(await image.evaluate(async el => { await el.decode(); return el.naturalWidth; })).toBe(index ? 256 : 160);
+      }
+    } else if (route === "/about") {
+      await expect(main.locator("#about-motivation ~ p strong")).toHaveText([
+        "Biomolecular Engineering", "Bioinformatics", "Immunometabolism & Aging", "single-cell and spatial transcriptomics",
+      ]);
+    } else {
+      await expect(page.locator("#ucsc-genomics a")).toHaveAttribute("href", "https://cglgenomics.ucsc.edu/");
+      await expect(page.locator("#technion-phd a")).toHaveAccessibleName(/Ron-Harel’s Technion faculty profile/);
+    }
+  }
+});

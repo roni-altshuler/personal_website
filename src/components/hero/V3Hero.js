@@ -45,7 +45,7 @@ export default function V3Hero() {
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="eyebrow"
       >
-        PhD Candidate · Ron-Harel Lab · Technion
+        Second-year PhD student · Ron-Harel Lab · Technion
       </motion.span>
 
       <motion.h1

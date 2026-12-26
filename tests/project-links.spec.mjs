@@ -1,45 +1,29 @@
 import { test, expect } from '@playwright/test';
 
-test('published projects distinguish demos, source and evaluation links', async ({ page }) => {
+test('repository cards explain their results and limitations without demo links', async ({ page }) => {
   await page.goto('/');
   const gridiron = page.locator('.selected-project-copy').filter({ hasText: 'Gridiron' });
   await expect(gridiron).toContainText('NFL and college football');
   await page.getByRole('link', { name: 'All Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/projects$/);
 
+  await expect(page.getByRole('main')).not.toContainText(/GitHub snapshot|Code ahead of demo|Published|View demo|I build forecasting/i);
+  await expect(page.getByRole('article', { name: 'MotorsportVerse' })).toContainText('motorsport series');
   const nfl = page.getByRole('article', { name: 'Gridiron' });
-  await expect(nfl.getByRole('link', { name: 'Read the NFL evaluation' })).toHaveAttribute(
-    'href', 'https://github.com/roni-altshuler/nfl_predictor#how-forecasts-are-checked'
-  );
   await expect(nfl).toContainText('5,834 NFL games');
-
+  await expect(nfl).toContainText('Elo scored slightly better');
   const hardwood = page.getByRole('article', { name: 'Hardwood' });
-  await expect(hardwood.getByRole('link', { name: 'Read the NBA record' })).toHaveAttribute(
-    'href', 'https://github.com/roni-altshuler/nba_predictor#how-to-read-the-record'
-  );
   await expect(hardwood).toContainText('25 December 2026');
   await expect(hardwood).toContainText('273 of 453');
-
+  await expect(hardwood).toContainText('inconclusive against Elo');
   const pitchverse = page.getByRole('article', { name: 'Pitchverse' });
-  await expect(pitchverse.getByRole('link', { name: 'How Pitchverse measures accuracy' })).toHaveAttribute(
-    'href', 'https://github.com/roni-altshuler/soccer_predictor#how-to-read-the-numbers'
-  );
   await expect(pitchverse).toContainText('historical test');
   await expect(pitchverse).toContainText('no verified hit rate');
-
-  const tennis = page.getByRole('article', { name: 'Baseline Tennis Predictor' });
-  await tennis.scrollIntoViewIfNeeded();
+  await expect(page.getByRole('article', { name: 'SongAnalyzer' })).toContainText('exploratory');
+  const tennis = page.getByRole('article', { name: 'Tennis Predictor', exact: true });
   await expect(tennis).toContainText('All players and ratings are fictional');
-  await expect(tennis.getByRole('link', { name: 'View synthetic demo: Baseline Tennis Predictor' })).toHaveAttribute(
-    'href', 'https://roni-altshuler.github.io/tennis_predictor/'
-  );
-  await expect(tennis.getByRole('link', { name: 'View code: Baseline Tennis Predictor on GitHub' })).toHaveAttribute(
-    'href', 'https://github.com/roni-altshuler/tennis_predictor'
-  );
-  await expect(tennis.getByRole('link', { name: 'How Baseline calculates probabilities' })).toHaveAttribute(
-    'href', 'https://github.com/roni-altshuler/tennis_predictor#how-it-works'
-  );
-  await expect(tennis.locator('.repo-status')).toHaveText('Synthetic demo');
+  await expect(tennis).toContainText('synthetic data');
+  await expect(tennis).toContainText('no real-world accuracy record');
 });
 
 test('project cards and static endpoint agree without client-side metadata requests', async ({ page, request }) => {
@@ -62,11 +46,12 @@ test('project cards and static endpoint agree without client-side metadata reque
     await expect(card.locator('.repo-meta')).toContainText(repo.language);
     await expect(card.locator('.repo-meta')).toContainText(repo.forks + ' fork');
     await expect(card.locator('.repo-meta time')).toHaveAttribute('datetime', repo.updatedAt);
-    const stars = card.locator('.repo-meta a');
-    await expect(stars).toContainText(repo.stars + ' star');
-    await expect(stars).toHaveAttribute('href', 'https://api.github.com/repos/roni-altshuler/' + repo.name + '/stargazers');
-    await expect(stars).toHaveAccessibleName(/public stargazers.*JSON/);
-    await expect(card.locator('.project-actions a').first()).toHaveAttribute('href', 'https://github.com/roni-altshuler/' + repo.name);
+    await expect(card.locator('.repo-meta')).toContainText(repo.stars + ' star');
+    const action = card.getByRole('link');
+    await expect(action).toHaveCount(1);
+    await expect(action).toHaveText('View on GitHub');
+    await expect(action).toHaveAccessibleName('View on GitHub, ' + await card.getByRole('heading').innerText());
+    await expect(action).toHaveAttribute('href', 'https://github.com/roni-altshuler/' + repo.name);
   }
   expect(calls).toEqual([]);
 });
@@ -85,7 +70,7 @@ test('recruiter overview keeps identity, research and contact visible on laptops
     await expect(page.locator('.home-note')).toContainText('coffee shop');
   }
   await page.goto('/research');
-  await expect(page.locator('#technion-phd')).toContainText('November 2026');
+  await expect(page.locator('#technion-phd')).toContainText('Second-year PhD student');
   await expect(page.locator('#technion-phd')).toContainText('earlier experience in spatial analysis');
 });
 

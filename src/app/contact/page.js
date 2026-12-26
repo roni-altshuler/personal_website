@@ -1,3 +1,4 @@
+import ExternalLink from "../../components/ExternalLink";
 import Icon from "../../components/Icon";
 import CopyEmail from '../../components/CopyEmail';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../../data/site';
@@ -20,14 +21,14 @@ export default function Contact() {
           <CopyEmail />
         </section>
         <section className="contact-secondary" aria-label="Find me elsewhere">
-          <a className="contact-channel" href={LINKEDIN_URL}>
+          <ExternalLink className="contact-channel" href={LINKEDIN_URL}>
             <div><strong>LinkedIn</strong><span>Professional background & connections</span></div>
             <Icon name="external" size={16} />
-          </a>
-          <a className="contact-channel" href={GITHUB_URL}>
+          </ExternalLink>
+          <ExternalLink className="contact-channel" href={GITHUB_URL}>
             <div><strong>GitHub</strong><span>Source code & ongoing projects</span></div>
             <Icon name="external" size={16} />
-          </a>
+          </ExternalLink>
         </section>
       </div>
     </div>

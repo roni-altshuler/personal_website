@@ -1,3 +1,4 @@
+import ExternalLink from '../../components/ExternalLink';
 import Icon from "../../components/Icon";
 import Link from 'next/link';
 import OrganizationLogo from '../../components/OrganizationLogo';
@@ -47,15 +48,14 @@ export default function ResearchPage() {
             </div>
             <div className="prose">
               <p>{entry.summary}</p>
-              {entry.milestone && <p className="milestone">{entry.milestone}</p>}
               <Contributions bullets={entry.bullets} />
             </div>
             <ul className="tag-list" aria-label="Methods">
               {entry.methods.map((method) => <li key={method}>{method}</li>)}
             </ul>
-            <a className="text-link" href={entry.link}>
-              {entry.id === 'technion-phd' ? 'Visit the Ron-Harel Lab' : `Visit ${entry.id === 'cz-biohub' ? 'Biohub Genomics' : entry.id === 'ucsc-genomics' ? 'UCSC Computational Genomics Lab' : 'CRISPR Therapeutics'}`} <Icon name="external" size={16} />
-            </a>
+            <ExternalLink className="text-link" href={entry.link}>
+              {entry.linkLabel} <Icon name="external" size={16} />
+            </ExternalLink>
           </article>
         ))}
       </div>

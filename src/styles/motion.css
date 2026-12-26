@@ -13,9 +13,9 @@ a,button,.project-card,.work-card,.surface-card,.current-research {
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover,.work-card:hover,.surface-card:hover,.current-research:hover { border-color: var(--hairline-strong); }
   .contact-channel:hover,.affiliation:hover,.button:hover {
-    box-shadow: 0 0 0 2px var(--canvas),0 0 0 3px var(--linear-accent);
+    box-shadow: 0 0 0 2px var(--canvas),0 0 0 3px var(--linear-accent-focus);
   }
-  .desktop-nav a:hover,.footer-inner nav a:hover,.repo-meta a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .desktop-nav a:hover,.footer-inner nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   .mobile-dialog nav a:hover,.menu-button:hover,.icon-button:hover { background: var(--accent-soft); }
 }
 @media (prefers-reduced-motion: reduce) {

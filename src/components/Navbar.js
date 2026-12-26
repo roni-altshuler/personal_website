@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS } from "../data/nav";
@@ -29,11 +30,10 @@ export default function Navbar() {
   return <>
     <header className="site-header">
       <div className="header-inner">
-        <Link className="wordmark" href="/" aria-current={pathname === "/" ? "page" : undefined}><svg className="brand" viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-            <g transform="rotate(38 16 16)">
-              <path d="M8 2c0 14 16 14 16 28M24 2C24 16 8 16 8 30M8.5 5h15M10.5 10h11M10.5 22h11M8.5 27h15" />
-            </g>
-          </svg>Roni Altshuler</Link>
+        <Link className="wordmark" href="/" aria-current={pathname === "/" ? "page" : undefined}>
+          <Image className="brand" src="/illustrations/dna.webp" width={160} height={160} alt="" unoptimized priority />
+          Roni Altshuler
+        </Link>
         <nav className="desktop-nav" aria-label="Primary">{links()}</nav>
         <div className="header-actions"><button ref={trigger} type="button" className="menu-button" aria-label="Open navigation menu" aria-haspopup="dialog" aria-expanded={open} aria-controls="mobile-navigation" style={{ visibility: ready ? "visible" : "hidden" }} onClick={() => { dialog.current.showModal(); setOpen(true); }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button></div>
       </div>
