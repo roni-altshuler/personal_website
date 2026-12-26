@@ -10,15 +10,15 @@ Content source of truth: src/data/site.js, research.js, skills.js, projects.js. 
 
 ## UI
 
-Shared semantic CSS lives in src/styles/globals.css. The website uses one light theme with fixed CSS tokens and a server-rendered light theme attribute. No theme or motion initialization script is needed. Inter is served locally via next/font/local for body text and headings. Tailwind preflight stays disabled; the global border reset supplies border-style explicitly.
+Shared semantic CSS lives in src/styles/globals.css. The website uses one light theme with fixed CSS tokens and a server-rendered light theme attribute. No theme or motion initialization script is needed. Inter is served locally via next/font/local for body text and controls. Main headings use a system serif. Tailwind preflight stays disabled; the global border reset supplies border-style explicitly.
 
-Pages are server-rendered and readable without JavaScript. Native dialog handles mobile navigation; Navbar manages focus, Escape/backdrop, resize and scroll lock. CopyEmail is a small client component. The page background remains still. Motion is limited to brief hover transitions on links, buttons, and project cards. Research, experience, education, skill, and project cards use CardInteractions to follow the mouse with bounded 3D tilt and a neutral shadow. Clickable affiliation and contact tiles use smaller motion. Reduced motion and touch disable pointer tracking; keyboard focus receives a static highlight. Do not reintroduce animated page backgrounds, page-wide cursor glows, letter reveals, or scroll reveals. Do not add pointer-following color glows inside cards. HeroHeadline displays the owner's name as ordinary accessible text. ResearchMethods uses decorative schematic icons to describe methods; these are not experimental data. The homepage uses genuine project screenshots and links to anchored descriptions on the projects page. All text stays readable without JavaScript. No rotating live regions or external icon fonts are mounted. Use inline SVG for small icons. Project cards remain semantic articles with individual links; do not add button roles or extra tab stops to their decorative hover effect.
+Pages are server-rendered and readable without JavaScript. Native dialog handles mobile navigation; Navbar manages focus, Escape/backdrop, resize and scroll lock. CopyEmail is a small client component. The page background remains still. Use stationary reading panels with visible focus rings, subtle hover outlines and reduced-motion support. Do not add scroll reveals or pointer tracking. The home page links to repository cards on the projects page. Use semantic articles and individual links, decorative inline SVG with text labels, original logos and the approved portrait. See docs/interaction-design.md.
 
 ## Checks
 
 `npm run lint`, `npm run build`, `npm run test:e2e`. Test desktop and 390/320px widths, light mode under both device color preferences, no-JS, reduced motion, keyboard focus and contact copying. Also smoke-test in dev: next/image requires explicit width/height and appropriate sizes. Never run build against the same .next directory while dev is running. `npm run screenshots` and `npm run check:links` use an already-running server; environment overrides are documented in docs/maintenance.md.
 
-No required env vars; GITHUB_TOKEN is optional and server-only. Do not read or expose .env files. /api/github is retained as an optional cached endpoint, not used by current project cards.
+No environment variables are required. Do not read or expose .env files. The static /api/github endpoint and the cards share the release snapshot in src/data/repositories.js.
 
 ## Editorial style
 

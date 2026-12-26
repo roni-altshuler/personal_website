@@ -1,3 +1,4 @@
+import Icon from "../../components/Icon";
 import Link from 'next/link';
 import OrganizationLogo from '../../components/OrganizationLogo';
 import { researchEntries } from '../../data/research';
@@ -27,16 +28,15 @@ export default function ResearchPage() {
       <header className="page-header">
         <h1>Research & Experience</h1>
         <p className="lead">
-          I study immunometabolism and aging as a PhD student at the Technion.
-          My PhD combines cell culture, T-cell coculture, flow cytometry, and microscopy
-          with single cell and spatial transcriptomics. My earlier work includes
-          genomics, image analysis, and gene editing.
+          I combine experimental immunology and computational biology at the
+          Technion. My earlier work spans single-cell genomics, spatial
+          transcriptomics, image analysis and gene editing.
         </p>
       </header>
 
       <div className="timeline">
         {researchEntries().map((entry) => (
-          <article data-motion-card="subtle" className="timeline-entry surface-card" id={entry.id} key={entry.id} aria-labelledby={`${entry.id}-title`}>
+          <article className="timeline-entry surface-card" id={entry.id} key={entry.id} aria-labelledby={`${entry.id}-title`}>
             <div className="organization-entry-heading">
               <div>
                 <p className="eyebrow">{entry.date}</p>
@@ -47,13 +47,14 @@ export default function ResearchPage() {
             </div>
             <div className="prose">
               <p>{entry.summary}</p>
+              {entry.milestone && <p className="milestone">{entry.milestone}</p>}
               <Contributions bullets={entry.bullets} />
             </div>
             <ul className="tag-list" aria-label="Methods">
               {entry.methods.map((method) => <li key={method}>{method}</li>)}
             </ul>
             <a className="text-link" href={entry.link}>
-              {entry.id === 'technion-phd' ? 'Visit the Ron-Harel Lab' : `Visit ${entry.id === 'cz-biohub' ? 'Biohub Genomics' : entry.id === 'ucsc-genomics' ? 'UCSC Computational Genomics Lab' : 'CRISPR Therapeutics'}`} <span aria-hidden="true">↗</span>
+              {entry.id === 'technion-phd' ? 'Visit the Ron-Harel Lab' : `Visit ${entry.id === 'cz-biohub' ? 'Biohub Genomics' : entry.id === 'ucsc-genomics' ? 'UCSC Computational Genomics Lab' : 'CRISPR Therapeutics'}`} <Icon name="external" size={16} />
             </a>
           </article>
         ))}

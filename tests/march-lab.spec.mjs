@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('March Lab has a real preview and verified app, source and evidence links', async ({ page }) => {
+test('March Lab has public repository metadata and verified app, source and evidence links', async ({ page }) => {
   await page.goto('/projects#march_madness_predictor');
   const card = page.locator('#march_madness_predictor');
   await card.scrollIntoViewIfNeeded();
@@ -16,11 +16,10 @@ test('March Lab has a real preview and verified app, source and evidence links',
   await expect(card.getByRole('link', { name: 'Read the Evaluation', exact: true })).toHaveAttribute(
     'href', 'https://github.com/roni-altshuler/march_madness_predictor#measured-prediction-record'
   );
-  const image = card.getByRole('img');
-  await expect(image).toBeVisible();
-  expect(await image.evaluate(async (element) => {
-    await element.decode();
-    return element.naturalWidth > 0 && element.naturalHeight > 0;
-  })).toBe(true);
+  await expect(card.locator('.repo-name')).toHaveText('march_madness_predictor');
+  await expect(card.locator('.repo-meta')).toContainText('Python');
+  await expect(card.locator('.repo-meta a')).toHaveAttribute(
+    'href', 'https://api.github.com/repos/roni-altshuler/march_madness_predictor/stargazers'
+  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

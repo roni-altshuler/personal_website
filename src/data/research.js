@@ -3,21 +3,22 @@
 export const RESEARCH = [
   {
     id: 'technion-phd',
-    methods: ['Stromal Cell Culture', 'T-Cell Coculture', 'Flow Cytometry', 'Immunofluorescence', 'Confocal Microscopy', 'Single Cell RNA Sequencing', 'Spatial Transcriptomics'],
+    methods: ['Primary Cell Isolation', 'Stromal Cell Culture', 'T-Cell Co-culture', 'Flow Cytometry', 'Immunofluorescence', 'Confocal Microscopy', 'Single-Cell RNA Sequencing'],
     area: 'education',
     title: 'Technion, Israel Institute of Technology',
     subtitle: 'PhD in Biology',
-    role: 'PhD Student, Ron-Harel Lab',
+    role: 'PhD Candidate, Ron-Harel Lab',
     date: 'Since 2025',
     logo: '/logo/Technion_logo.svg',
     logoAlt: 'Technion Logo',
     link: 'https://ronharellab.technion.ac.il/',
     summary:
-      'I study immunometabolism and aging in the Ron-Harel Lab, combining experiments with lymph node stromal cells and T-cells with single cell and spatial analysis.',
+      'I study lymph node stromal biology in mouse models in the ImmunoMetabolism & Aging Lab at the Technion. My work combines experimental immunology with computational biology.',
+    milestone: 'I presented my doctoral proposal to my committee and passed the candidacy exam in November 2026.',
     bullets: [
-      'Isolating and culturing lymph node stromal cells and working with stromal cell and T-cell cocultures.',
-      'Using immunofluorescence staining and confocal microscopy to examine cultured cells and extracellular matrix, alongside flow cytometry for cell characterization.',
-      'Developing computational workflows for single cell and spatial transcriptomics, including cell annotation and comparisons of gene expression across conditions.',
+      'I design experimental workflows that connect microscopy and molecular data with reproducible quantitative analysis.',
+      'My laboratory skills include primary tissue and cell isolation and enrichment, stromal cell and T-cell co-culture, flow cytometry, immunofluorescence and confocal microscopy.',
+      'My computational work includes quality control and analysis of single-cell RNA sequencing data. I’m interested in extending my earlier experience in spatial analysis to this work.',
     ],
   },
   {
