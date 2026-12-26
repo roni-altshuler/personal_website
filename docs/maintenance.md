@@ -19,7 +19,7 @@ With the server running, `npm run check:links` checks internal destinations and 
 
 ## Public repository snapshot
 
-At each release, check the seven repository landing pages signed out. Confirm the evaluation figures, limitations and homepage highlights against the current public READMEs. Verify that each card has a single repository action. External web links should open in a new tab with `noopener noreferrer`. Internal links and email should keep their default behavior.
+At each release, start signed out on the homepage and follow All Projects. Check that each of the nine cards opens its public repository with a single action. Follow the GitHub About website and README links to the public app. Verify the served release and check the card’s features, figures and limitations against it. Flag missing links, outdated documentation and differences between the default branch and production. External web links should open in a new tab with `noopener noreferrer`. Internal links and email should keep their default behavior.
 
 Update the date and public data in `src/data/repositories.js`. For each public repository, record GitHub’s `stargazers_count`, `forks_count`, `language`, `subscribers_count` and `pushed_at`. The endpoint retains the existing `watchers` and `updatedAt` keys for the final two fields. Keep the last push timestamp in the endpoint and omit it from both sets of project cards. Preserve real zeroes. Hold an incomplete update if a value cannot be checked. Exclude credentials, traffic data and user lists. The static endpoint and cards require no scheduled job.
 

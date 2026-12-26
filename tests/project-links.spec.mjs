@@ -1,5 +1,17 @@
 import { test, expect } from '@playwright/test';
 
+const repositoriesByTitle = {
+  'RaceIQ (Formula 1)': 'f1_predictions',
+  Hardwood: 'nba_predictor',
+  Diamond: 'mlb_predictor',
+  'Blue Line': 'nhl_predictor',
+  'March Lab': 'march_madness_predictor',
+  Gridiron: 'nfl_predictor',
+  Pitchverse: 'soccer_predictor',
+  SongAnalyzer: 'SongAnalyzer',
+  'Tennis Predictor': 'tennis_predictor',
+};
+
 test('repository cards explain their results and limitations without demo links', async ({ page }) => {
   await page.goto('/');
   const gridiron = page.locator('.selected-project-copy').filter({ hasText: 'Gridiron' });
@@ -10,22 +22,35 @@ test('repository cards explain their results and limitations without demo links'
   await expect(page.getByRole('main')).not.toContainText(/GitHub snapshot|Code ahead of demo|Published|View demo|I build forecasting/i);
   const raceiq = page.getByRole('article', { name: 'RaceIQ (Formula 1)', exact: true });
   await expect(raceiq).toHaveAttribute('id', 'f1_predictions');
-  await expect(raceiq).toContainText('interactive circuit maps and estimated elevation profiles for selected 2026 Grand Prix venues');
-  await expect(raceiq).toContainText('fictional race');
-  await expect(raceiq).toContainText('pit strategy lab');
-  await expect(raceiq).toContainText('no verified race-winner forecasts');
+  await expect(raceiq).toContainText('2026 Austrian and Italian Grands Prix');
+  await expect(raceiq).toContainText('podium finishers, pole times and fastest laps');
+  await expect(raceiq).toContainText('session schedules in local time or UTC');
+  await expect(raceiq).toContainText('No live timing or verified winner forecasts');
+  await expect(raceiq).not.toContainText(/fictional|replay|pit strategy|strategy lab/i);
   await expect(page.getByRole('main')).not.toContainText(/motorsportverse/i);
   await expect(page.locator('a[href*="motorsportverse"]')).toHaveCount(0);
+  const diamond = page.getByRole('article', { name: 'Diamond', exact: true });
+  await expect(diamond).toContainText('26 regular-season games between the Yankees and Red Sox in 2024 and 2025');
+  await expect(diamond).toContainText('box scores and lineups');
+  await expect(diamond).toContainText('prior form');
+  await expect(diamond).toContainText('no live forecasts');
+  const blueLine = page.getByRole('article', { name: 'Blue Line', exact: true });
+  await expect(blueLine).toContainText('2,713 NHL games from the 2017-18 and 2018-19 seasons');
+  await expect(blueLine).toContainText('playoff series');
+  await expect(blueLine).toContainText('no live forecasts');
   const nfl = page.getByRole('article', { name: 'Gridiron' });
-  await expect(nfl).toContainText('5,834 NFL games');
-  await expect(nfl).toContainText('Elo scored slightly better');
+  await expect(nfl).toContainText('confirmed Week 17 kickoffs');
+  await expect(nfl).toContainText('Week 18 times as TBD');
+  await expect(nfl).toContainText('Forecast links flag games without a confirmed start');
   const hardwood = page.getByRole('article', { name: 'Hardwood' });
-  await expect(hardwood).toContainText('25 December 2026');
-  await expect(hardwood).toContainText('273 of 453');
-  await expect(hardwood).toContainText('inconclusive against Elo');
+  await expect(hardwood).toContainText('all five games of the 2026 NBA Finals');
+  await expect(hardwood).toContainText('San Antonio Spurs on December 20');
+  await expect(hardwood).toContainText('New York Knicks on December 23, 2026');
   const pitchverse = page.getByRole('article', { name: 'Pitchverse' });
-  await expect(pitchverse).toContainText('historical test');
-  await expect(pitchverse).toContainText('no verified hit rate');
+  await expect(pitchverse).toContainText('207 players across seven match sheets');
+  await expect(pitchverse).toContainText('Only the Köln vs. Bayern match has a shot map');
+  await expect(pitchverse).toContainText('21 shots');
+  await expect(page.getByRole('main')).not.toContainText(/273 of 453|5,834 NFL games|5,237 matches/);
   await expect(page.getByRole('article', { name: 'SongAnalyzer' })).toContainText('exploratory');
   const tennis = page.getByRole('article', { name: 'Tennis Predictor', exact: true });
   await expect(tennis).toContainText('All players and ratings are fictional');
@@ -35,7 +60,7 @@ test('repository cards explain their results and limitations without demo links'
 
 test('featured and full project cards show only language, stars and forks in the metadata row', async ({ page, request }) => {
   const repositories = await (await request.get('/api/github')).json();
-  for (const [route, count] of [['/', 2], ['/projects', 7]]) {
+  for (const [route, count] of [['/', 2], ['/projects', Object.keys(repositoriesByTitle).length]]) {
     await page.goto(route);
     const cards = page.locator('.project-card');
     await expect(cards).toHaveCount(count);
@@ -59,8 +84,7 @@ test('project cards and static endpoint agree without client-side metadata reque
   const data = await request.get('/api/github');
   expect(data.status()).toBe(200);
   const snapshot = await data.json();
-  expect(snapshot).toHaveLength(7);
-  expect(snapshot.map(repo => repo.name)).not.toContain('motorsportverse');
+  expect(snapshot.map(repo => repo.name).sort()).toEqual(Object.values(repositoriesByTitle).sort());
   expect(snapshot.filter(repo => repo.name === 'f1_predictions')).toEqual([
     {
       name: 'f1_predictions', language: 'Python',
@@ -74,7 +98,9 @@ test('project cards and static endpoint agree without client-side metadata reque
   for (const repo of snapshot) {
     expect(Object.keys(repo).sort()).toEqual(['forks', 'language', 'name', 'stars', 'updatedAt', 'watchers']);
     const card = page.locator('#' + repo.name);
-    await expect(card).toHaveAccessibleName(/\S/);
+    const title = await card.getByRole('heading').innerText();
+    expect(repositoriesByTitle[title]).toBe(repo.name);
+    await expect(card).toHaveAccessibleName(title);
     await expect(card.locator('.repo-name')).toHaveText(repo.name);
     await expect(card.locator('.repo-meta')).toContainText(repo.language);
     await expect(card.locator('.repo-meta')).toContainText(repo.forks + ' fork');
@@ -83,7 +109,9 @@ test('project cards and static endpoint agree without client-side metadata reque
     const action = card.getByRole('link');
     await expect(action).toHaveCount(1);
     await expect(action).toHaveText('View on GitHub');
-    await expect(action).toHaveAccessibleName('View on GitHub, ' + await card.getByRole('heading').innerText());
+    await expect(action).toHaveAccessibleName('View on GitHub, ' + title);
+    await expect(action).toHaveAttribute('target', '_blank');
+    await expect(action).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(action).toHaveAttribute('href', 'https://github.com/roni-altshuler/' + repo.name);
   }
   expect(calls).toEqual([]);
