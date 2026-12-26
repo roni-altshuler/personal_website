@@ -12,7 +12,7 @@ export const RESEARCH = [
     logo: '/logo/Technion_logo.svg',
     logoAlt: 'Technion Logo',
     link: 'https://ronharellab.technion.ac.il/',
-    linkLabel: 'Noga Ron-Harel’s Technion faculty profile',
+    linkLabel: 'Ron-Harel Lab',
     summary:
       'I study lymph node stromal biology in mouse models in the Immunometabolism & Aging Lab at the Technion. My work combines experimental immunology with computational biology.',
     bullets: [
