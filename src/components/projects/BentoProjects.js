@@ -12,7 +12,7 @@ export function ProjectCard({ project, featured = false }) {
   const Heading = featured ? 'h3' : 'h2';
   return (
     <article id={featured ? undefined : name} aria-labelledby={`${name}-title`} className="project-card">
-      <span className="repo-name"><Icon name="github" size={21} />{name}</span>
+      <span id={featured ? undefined : project.legacyAnchor} className="repo-name"><Icon name="github" size={21} />{name}</span>
       <div className={featured ? 'selected-project-copy' : 'project-body'}>
         <Heading id={`${name}-title`}>{displayName}</Heading>
         <p>{description}</p>

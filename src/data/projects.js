@@ -2,10 +2,11 @@ import { GITHUB_URL } from './site';
 
 export const PROJECTS = [
   {
-    name: 'motorsportverse',
-    displayName: 'MotorsportVerse',
-    description: 'I built shared data and evaluation tools for race forecasts across motorsport series.',
-    evidence: 'The project catalog distinguishes the six active series from those still in development.',
+    name: 'f1_predictions',
+    displayName: 'RaceIQ (Formula 1)',
+    legacyAnchor: 'motorsportverse',
+    description: 'Explore interactive circuit maps and estimated elevation profiles for selected 2026 Grand Prix venues.',
+    evidence: 'Replay a fictional race or compare one-stop and two-stop plans in the pit strategy lab. RaceIQ has no verified race-winner forecasts.',
   },
   {
     name: 'nba_predictor',

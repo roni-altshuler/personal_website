@@ -8,7 +8,14 @@ test('repository cards explain their results and limitations without demo links'
   await expect(page).toHaveURL(/\/projects$/);
 
   await expect(page.getByRole('main')).not.toContainText(/GitHub snapshot|Code ahead of demo|Published|View demo|I build forecasting/i);
-  await expect(page.getByRole('article', { name: 'MotorsportVerse' })).toContainText('motorsport series');
+  const raceiq = page.getByRole('article', { name: 'RaceIQ (Formula 1)', exact: true });
+  await expect(raceiq).toHaveAttribute('id', 'f1_predictions');
+  await expect(raceiq).toContainText('interactive circuit maps and estimated elevation profiles for selected 2026 Grand Prix venues');
+  await expect(raceiq).toContainText('fictional race');
+  await expect(raceiq).toContainText('pit strategy lab');
+  await expect(raceiq).toContainText('no verified race-winner forecasts');
+  await expect(page.getByRole('main')).not.toContainText(/motorsportverse/i);
+  await expect(page.locator('a[href*="motorsportverse"]')).toHaveCount(0);
   const nfl = page.getByRole('article', { name: 'Gridiron' });
   await expect(nfl).toContainText('5,834 NFL games');
   await expect(nfl).toContainText('Elo scored slightly better');
@@ -35,6 +42,14 @@ test('project cards and static endpoint agree without client-side metadata reque
   expect(data.status()).toBe(200);
   const snapshot = await data.json();
   expect(snapshot).toHaveLength(7);
+  expect(snapshot.map(repo => repo.name)).not.toContain('motorsportverse');
+  expect(snapshot.filter(repo => repo.name === 'f1_predictions')).toEqual([
+    {
+      name: 'f1_predictions', language: 'Python',
+      stars: expect.any(Number), forks: expect.any(Number), watchers: expect.any(Number),
+      updatedAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/),
+    },
+  ]);
   await page.goto('/projects');
   await expect(page.locator('article.project-card')).toHaveCount(snapshot.length);
   await expect(page.locator('.project-card img')).toHaveCount(0);
@@ -54,6 +69,21 @@ test('project cards and static endpoint agree without client-side metadata reque
     await expect(action).toHaveAttribute('href', 'https://github.com/roni-altshuler/' + repo.name);
   }
   expect(calls).toEqual([]);
+});
+
+test('old and current project bookmarks reach the same standalone RaceIQ link', async ({ page }) => {
+  for (const anchor of ['motorsportverse', 'f1_predictions']) {
+    await page.goto('/projects#' + anchor);
+    const card = page.locator('#f1_predictions');
+    await expect(card.locator('h2')).toBeInViewport();
+    await expect(page.locator(':target')).toHaveAttribute('id', anchor);
+    const link = card.getByRole('link');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveText('View on GitHub');
+    await expect(link).toHaveAttribute('href', 'https://github.com/roni-altshuler/f1_predictions');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
 });
 
 test('recruiter overview keeps identity, research and contact visible on laptops', async ({ page }, testInfo) => {
