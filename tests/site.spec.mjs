@@ -13,6 +13,7 @@ for (const route of routes) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", (route === "/" ? /^https:\/\/www\.ronialtshuler\.com\/?$/ : `https://www.ronialtshuler.com${route}`));
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S.{30,}/);
+    expect(await page.content()).not.toMatch(/(?:second|2nd)[- ]year PhD student|candidacy|doctoral proposal|research (?:question|hypothesis)|unpublished findings/i);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
@@ -331,7 +332,7 @@ test("a project opens its GitHub landing page without an opener or referrer", as
   await expect(page).toHaveURL(/\/projects$/);
 });
 
-test("student role, public research links and decorative images are consistent", async ({ page }) => {
+test("doctoral role, dates, public research links and decorative images are consistent", async ({ page }) => {
   for (const route of ["/", "/about", "/research"]) {
     await page.goto(route);
     const main = page.getByRole("main");
@@ -342,10 +343,14 @@ test("student role, public research links and decorative images are consistent",
       await expect(page.locator(".hero-portrait figcaption")).toHaveCount(0);
       await expect(page.locator(".hero-discipline")).toHaveText("Biomolecular Engineer & Bioinformatician");
     } else {
-      await expect(main).toContainText(/second-year PhD student/i);
-      await expect(description).toHaveAttribute("content", /second-year PhD student/i);
+      await expect(main).toContainText("PhD Candidate");
+      await expect(description).toHaveAttribute("content", /PhD Candidate/);
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /PhD Candidate/);
+      const dates = route === "/about"
+        ? ["2025 - Present", "2023 - 2024", "2020 - 2023"]
+        : ["2025 - Present", "2024 - 2025", "2023 - 2024", "2022 - 2023"];
+      await expect(main.locator(".timeline-entry .eyebrow")).toHaveText(dates);
     }
-    expect(await page.content()).not.toMatch(/candidacy|PhD candidate|doctoral proposal/i);
     if (route === "/") {
       for (const method of await page.locator(".research-methods li p").all()) {
         expect(await method.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);

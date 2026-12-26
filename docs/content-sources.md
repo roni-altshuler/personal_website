@@ -4,7 +4,7 @@ The website presents research experience, education, methods, and public softwar
 
 ## Research and Biography
 
-Employment and education history are maintained in `src/data/research.js`. Roni is a second-year PhD student in the Ron-Harel Lab at the Technion. The public summary describes methods and training. Earlier spatial work is distinguished from current doctoral work. Keep research questions, proposed experiments, slides, unpublished results and interpretations private.
+Employment and education history are maintained in `src/data/research.js`. Roni is a PhD Candidate in the Ron-Harel Lab at the Technion. The public summary describes methods and training. Earlier spatial work is distinguished from current doctoral work. Keep research questions, proposed experiments, slides, unpublished results and interpretations private.
 
 Research entries describe individual contributions and methods. Quantitative performance claims require a supporting public source and enough evaluation context to explain them. The master's research is presented as exploratory analysis of a single public breast tumor specimen. No unpublished research figures, protocols, experimental conditions, raw data, or participant information are served.
 

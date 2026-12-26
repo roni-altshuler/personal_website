@@ -12,7 +12,7 @@ export default function AboutPage() {
         <header className="page-header">
           <h1>About Me</h1>
           <p className="lead">
-            I’m Roni Altshuler, a second-year PhD student in the Ron-Harel Lab at
+            I’m Roni Altshuler, a PhD Candidate in the Ron-Harel Lab at
             the Technion. I combine experimental immunology with computational biology.
           </p>
         </header>

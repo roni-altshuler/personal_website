@@ -1,6 +1,6 @@
 # Roni Altshuler
 
-[Personal website](https://www.ronialtshuler.com) for my work in experimental immunology and computational biology. I’m a second-year PhD student in the Ron-Harel Lab at the Technion.
+[Personal website](https://www.ronialtshuler.com) for my work in experimental immunology and computational biology. I’m a PhD Candidate in the Ron-Harel Lab at the Technion.
 
 - [Research & Experience](https://www.ronialtshuler.com/research) covers my current methods and earlier roles in genomics, imaging and gene editing.
 - [Software Projects](https://www.ronialtshuler.com/projects) links to nine public GitHub repositories and summarizes their methods and limitations. [Diamond](https://github.com/roni-altshuler/mlb_predictor) and [Blue Line](https://github.com/roni-altshuler/nhl_predictor) cover historical baseball and hockey games. [Tennis Predictor](https://github.com/roni-altshuler/tennis_predictor) uses fictional players and ratings. It has no real-world accuracy record.
