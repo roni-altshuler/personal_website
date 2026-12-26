@@ -10,7 +10,7 @@ Research and project panels use articles and headings. Panel backgrounds can be 
 
 ## Public projects
 
-The home page features Gridiron and SongAnalyzer. Each links to its full card. A project card gives the project and repository names, a short summary of the evidence, language, stars, forks and latest push date. Each card has one “View on GitHub” button linking to the repository root. External links open in a new tab without sending the referring URL or exposing the original tab. Internal navigation and email links keep their native behavior.
+The home page features Gridiron and SongAnalyzer. Each links to its full card. A project card gives the project and repository names, a short summary of the evidence, language, stars and forks. Each card has one “View on GitHub” button linking to the repository root. External links open in a new tab without sending the referring URL or exposing the original tab. Internal navigation and email links keep their native behavior.
 
 ## Review
 

@@ -14,7 +14,7 @@ Project descriptions and links are maintained in `src/data/projects.js`. Each re
 
 [RaceIQ (Formula 1)](https://github.com/roni-altshuler/f1_predictions) uses estimated elevation profiles, a fictional replay and an illustrative pit strategy comparison. The old `/projects#motorsportverse` bookmark lands on the same card as `/projects#f1_predictions`.
 
-The prior screenshot collection remains archived with its provenance in `public/projects/README.md`. Cards use a GitHub mark and text. The seven original SVGs in `public/illustrations/` are decorative. The coastal workspace is an imagined scene and the cells, dots and graphics are conceptual illustrations. They contain no experimental data or unpublished figures. Earlier WebPs remain available at their original paths.
+The prior screenshot collection remains archived with its provenance in `public/projects/README.md`. Cards use a GitHub mark and text. The seven original SVGs in `public/illustrations/` are decorative. The bench setup, cell outlines and computational displays are conceptual diagrams. They contain no experimental data or unpublished figures. Earlier WebPs remain available at their original paths.
 
 ## Website Portrait
 

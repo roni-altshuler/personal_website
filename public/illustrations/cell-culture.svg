@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke="#332d69" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="49" cy="73" rx="36" ry="8" fill="#d8d5f5" stroke="none"/>
-  <path fill="#b6d8ff" d="M7 41v15c0 12 18 21 41 21s41-9 41-21V41"/>
-  <ellipse cx="48" cy="41" rx="41" ry="22" fill="#fff"/>
-  <ellipse cx="48" cy="42" rx="35" ry="16" fill="#c8bbff" stroke="#7463c6" stroke-width="2"/>
-  <g stroke-width="2.2">
-    <path fill="#f6ebff" d="M26 37c5-5 14-4 15 1s-6 11-12 9-7-6-3-10Z"/>
-    <ellipse cx="59" cy="36" rx="8" ry="5" fill="#96c6ff"/>
-    <path fill="#9283ec" d="M51 45c5-3 15-2 16 2s-5 6-12 6-10-5-4-8Z"/>
-    <path d="M16 57v6m6-2v6" stroke="#fff" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#142b47" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M6 52V69C6 79 24 86 47 86S88 79 88 69V52" fill="#fffefa"/>
+  <path d="M7 62C7 82 87 82 87 62V69C87 90 7 90 7 69Z" fill="#2364a4" stroke="none"/>
+  <ellipse cx="47" cy="52" rx="41" ry="17" fill="#fffefa"/>
+  <path d="M11 57C14 39 80 39 83 57" stroke="#55718c" stroke-width="1.8"/>
+  <path d="M11 57C16 71 78 71 83 57" stroke="#2364a4" stroke-width="2"/>
+  <path d="M6 64V69C6 79 24 86 47 86S88 79 88 69V64M16 68V77M21 70V76" stroke-width="2"/>
+  <g stroke="none" fill="#2260a0">
+    <path d="M19 57L27 52L40 53L29 57ZM40 62L48 56L59 54L51 60ZM56 49L66 49L74 55L64 53Z"/>
+    <circle cx="65" cy="59" r="2.5" fill="#594695"/>
+    <circle cx="39" cy="50" r="2.3"/>
   </g>
-  <path d="M32 41h1m25-5h1m-4 13h2M44 52h.2M72 42h.2M46 33h.2" stroke-width="4"/>
-  <path d="M75 7v10m-5-5h10M9 18v6m-3-3h6" stroke="#6048d6"/>
+  <path d="M52 29L76 5L88 17L64 41H59L48 48L44 44L52 34Z" fill="#fffefa" stroke="#fffefa" stroke-width="7"/>
+  <path d="M54 29L76 5L88 17L64 39L59 38L46 47L55 34Z" fill="#fffefa"/>
+  <path d="M62 21L77 5L88 16L72 31Z" fill="#193555"/>
+  <path d="M57 26L67 36" stroke="#246cbb" stroke-width="4"/>
 </svg>

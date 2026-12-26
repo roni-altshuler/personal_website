@@ -168,7 +168,6 @@ main:focus { outline: none; }
 .repo-meta > * { gap: 5px; }
 .repo-meta i { width: 9px; height: 9px; border-radius: 50%; margin-right: 2px; background: #366db7; }
 .repo-meta i.python { background: #7960b4; }
-.repo-push { margin-left: auto; }
 .project-actions { margin-top: 20px; }
 .project-actions .button { padding: 8px 14px; min-height: 44px; font-size: 13px; }
 .selected-project-copy .text-link { margin-top: auto; }
@@ -218,7 +217,6 @@ main:focus { outline: none; }
  .workspace-art { grid-row: 1; max-width: 310px; }
  .illustrated-heading { gap: 0 20px; }
  .hero-portrait { max-width: 290px; }
- .repo-push { margin-left: 0; }
  .repo-meta { gap: 4px 12px; }
  .affiliations { gap: 6px; }
  .affiliation > span { font-size: 11px; }
