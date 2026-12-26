@@ -366,7 +366,11 @@ test("student role, public research links and decorative images are consistent",
       ]);
     } else {
       await expect(page.locator("#ucsc-genomics a")).toHaveAttribute("href", "https://cglgenomics.ucsc.edu/");
-      await expect(page.locator("#technion-phd a")).toHaveAccessibleName(/Ron-Harel’s Technion faculty profile/);
+      const lab = page.locator("#technion-phd a");
+      await expect(lab).toHaveAccessibleName("Ron-Harel Lab");
+      await expect(lab).toHaveAttribute("href", "https://ronharellab.technion.ac.il/");
+      await expect(lab).toHaveAttribute("target", "_blank");
+      await expect(lab).toHaveAttribute("rel", "noopener noreferrer");
     }
   }
 });

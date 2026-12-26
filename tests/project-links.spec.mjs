@@ -33,6 +33,24 @@ test('repository cards explain their results and limitations without demo links'
   await expect(tennis).toContainText('no real-world accuracy record');
 });
 
+test('featured and full project cards show only language, stars and forks in the metadata row', async ({ page, request }) => {
+  const repositories = await (await request.get('/api/github')).json();
+  for (const [route, count] of [['/', 2], ['/projects', 7]]) {
+    await page.goto(route);
+    const cards = page.locator('.project-card');
+    await expect(cards).toHaveCount(count);
+    await expect(cards.locator('time, .repo-push')).toHaveCount(0);
+    for (const card of await cards.all()) {
+      await expect(card).not.toContainText(/\b(?:pushed|updated)\b/i);
+      const name = (await card.locator('.repo-name').innerText()).trim();
+      const repo = repositories.find(entry => entry.name === name);
+      await expect(card.locator('.repo-meta > span')).toHaveText([
+        repo.language, /^\d+ stars?$/, /^\d+ forks?$/,
+      ]);
+    }
+  }
+});
+
 test('project cards and static endpoint agree without client-side metadata requests', async ({ page, request }) => {
   const calls = [];
   page.on('request', req => {
@@ -60,7 +78,7 @@ test('project cards and static endpoint agree without client-side metadata reque
     await expect(card.locator('.repo-name')).toHaveText(repo.name);
     await expect(card.locator('.repo-meta')).toContainText(repo.language);
     await expect(card.locator('.repo-meta')).toContainText(repo.forks + ' fork');
-    await expect(card.locator('.repo-meta time')).toHaveAttribute('datetime', repo.updatedAt);
+    expect(Date.parse(repo.updatedAt)).not.toBeNaN();
     await expect(card.locator('.repo-meta')).toContainText(repo.stars + ' star');
     const action = card.getByRole('link');
     await expect(action).toHaveCount(1);

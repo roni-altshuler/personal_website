@@ -4,11 +4,9 @@ import { REPOSITORIES } from '../../data/repositories';
 import ExternalLink from '../ExternalLink';
 import Icon from '../Icon';
 
-const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-
 export function ProjectCard({ project, featured = false }) {
   const { name, displayName, description, evidence, link } = project;
-  const { language, stars, forks, updatedAt } = REPOSITORIES[name];
+  const { language, stars, forks } = REPOSITORIES[name];
   const Heading = featured ? 'h3' : 'h2';
   return (
     <article id={featured ? undefined : name} aria-labelledby={`${name}-title`} className="project-card">
@@ -26,7 +24,6 @@ export function ProjectCard({ project, featured = false }) {
         <span><i className={language.toLowerCase()} aria-hidden="true" />{language}</span>
         <span><Icon name="star" size={16} />{stars} {stars === 1 ? 'star' : 'stars'}</span>
         <span><Icon name="fork" size={16} />{forks} {forks === 1 ? 'fork' : 'forks'}</span>
-        <span className="repo-push" title="Most recent push to any branch, UTC">Pushed <time dateTime={updatedAt}>{date.format(new Date(updatedAt))}</time></span>
       </div>
       {!featured && (
         <div className="project-actions">
