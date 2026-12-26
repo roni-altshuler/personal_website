@@ -22,11 +22,10 @@ export default function Home() {
     <div className="page-shell home-shell">
       <section className="hero" aria-labelledby="intro-title">
         <div className="hero-copy">
-          <p className="hero-status"><span aria-hidden="true" />Second-year PhD student · Technion</p>
           <HeroHeadline />
           <p className="hero-discipline">Biomolecular Engineer &amp; Bioinformatician</p>
           <p className="lead">
-            I study immunometabolism and aging in the Ron-Harel Lab. I combine experimental immunology with computational analysis of microscopy and single-cell data.
+            I study immunometabolism and aging in the Ron-Harel Lab at the Technion. I combine experimental immunology with computational analysis of microscopy and single-cell data.
           </p>
           <div className="hero-actions">
             <Link href="/research" className="button">Explore My Research <Icon /></Link>
@@ -35,7 +34,6 @@ export default function Home() {
         </div>
         <figure className="hero-portrait">
           <Image src="/portraits/roni-altshuler-profile.webp" alt="Portrait of Roni Altshuler wearing a cream sweater against a gray background" width={1122} height={1402} unoptimized priority />
-          <figcaption><Icon name="pin" size={15} /> Ron-Harel Lab, Technion, Israel</figcaption>
         </figure>
       </section>
 

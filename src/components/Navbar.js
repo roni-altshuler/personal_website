@@ -31,7 +31,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="wordmark" href="/" aria-current={pathname === "/" ? "page" : undefined}>
-          <Image className="brand" src="/illustrations/dna.webp" width={160} height={160} alt="" unoptimized priority />
+          <Image className="brand" src="/illustrations/dna.svg" width={96} height={96} alt="" unoptimized priority />
           Roni Altshuler
         </Link>
         <nav className="desktop-nav" aria-label="Primary">{links()}</nav>

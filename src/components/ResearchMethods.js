@@ -13,7 +13,7 @@ export default function ResearchMethods() {
       <ul>
         {methods.map(([image, title, description]) => (
           <li key={image}>
-            <Image className="method-symbol" src={`/illustrations/${image}.webp`} alt="" width={256} height={256} unoptimized />
+            <Image className="method-symbol" src={`/illustrations/${image}.svg`} alt="" width={96} height={96} unoptimized />
             <div><h4>{title}</h4><p>{description}</p></div>
           </li>
         ))}

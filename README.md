@@ -9,7 +9,7 @@
 
 ## Running locally
 
-Use Node.js 22 or newer. Run `npm ci` and `npm run dev`. The site uses Next.js App Router, React, locally hosted Inter and system serif headings. The light palette combines cream, slate, indigo and lavender. Cards remain still. Links, buttons and focus outlines provide feedback without pointer tracking.
+Use Node.js 22 or newer. Run `npm ci` and `npm run dev`. The site uses Next.js App Router, React and locally hosted Inter for headings and body text. The light palette combines cream, slate and indigo with violet hover and keyboard focus cues. Cards remain still. Links, buttons and focus outlines provide feedback without pointer tracking.
 
 ## Content and privacy
 

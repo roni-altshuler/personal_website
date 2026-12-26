@@ -10,9 +10,9 @@ Content source of truth: src/data/site.js, research.js, skills.js, projects.js. 
 
 ## UI
 
-Shared semantic CSS lives in src/styles/globals.css. The website uses one light theme with fixed CSS tokens and a server-rendered light theme attribute. No theme or motion initialization script is needed. Inter is served locally via next/font/local for body text and controls. Main headings use a system serif. Tailwind preflight stays disabled; the global border reset supplies border-style explicitly.
+Shared semantic CSS lives in src/styles/globals.css. The website uses one light theme with fixed CSS tokens and a server-rendered light theme attribute. No theme or motion initialization script is needed. Inter is served locally via next/font/local for body text and controls. Main headings use the same local Inter family with tighter tracking. Tailwind preflight stays disabled; the global border reset supplies border-style explicitly.
 
-Pages are server-rendered and readable without JavaScript. Native dialog handles mobile navigation; Navbar manages focus, Escape/backdrop, resize and scroll lock. CopyEmail is a small client component. The page background remains still. Use stationary reading panels with visible focus rings, subtle hover outlines and reduced-motion support. Do not add scroll reveals or pointer tracking. The home page links to repository cards on the projects page. Use semantic articles and individual links, decorative inline SVG with text labels, original logos and the approved portrait. See docs/interaction-design.md.
+Pages are server-rendered and readable without JavaScript. Native dialog handles mobile navigation; Navbar manages focus, Escape/backdrop, resize and scroll lock. CopyEmail is a small client component. The page background remains still. Use stationary reading panels with visible focus rings, subtle hover outlines and reduced-motion support. Do not add scroll reveals or pointer tracking. The home page links to repository cards on the projects page. Use semantic articles and individual links, decorative local vectors with text labels, original logos and the approved portrait. See docs/interaction-design.md.
 
 ## Checks
 

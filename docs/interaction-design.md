@@ -1,12 +1,12 @@
 # Interaction Design
 
-The home page prioritizes identity, current work, contact and institutional experience. Indigo marks controls and selected text on warm, light backgrounds. Pale lavender groups related methods. Local Inter supports paragraphs and labels. System serif headings set the page hierarchy.
+The home page prioritizes identity, current work, contact and institutional experience. Indigo marks controls and selected text on warm, light backgrounds. Pale lavender groups related methods. Inter is served locally for headlines, paragraphs and controls. The opening section presents the name, field and portrait. About and Research give the current PhD year.
 
 ## Reading and navigation
 
-The portrait, research sections, project cards and icons stay in place during scrolling and pointer movement. Native scrolling and section links respect the sticky header. Links have visible labels and keyboard outlines. A short color or border transition signals hover, and a ring follows the shape of clickable affiliations and contact panels. Reduced motion disables transitions. The mobile dialog supports keyboard navigation, Escape and focus restoration. A separate navigation list supports browsers with scripts disabled.
+The portrait, research sections, project cards and icons stay in place during scrolling and pointer movement. Native scrolling and section links respect the sticky header. Links have visible labels and keyboard outlines. Violet backgrounds distinguish hovered navigation links. Contact uses the same treatment as the other destinations. Rings follow the shape of focusable controls and hovered panels. Reduced motion disables transitions. The mobile dialog supports keyboard navigation, Escape and focus restoration. A separate navigation list supports browsers with scripts disabled.
 
-Research and project panels use articles and headings. Panel backgrounds can be selected without opening another page. Institutional logos retain their original proportions and colors. Decorative scientific illustrations use local transparent WebP files with empty alternative text. Adjacent text identifies each method.
+Research and project panels use articles and headings. Panel backgrounds can be selected without opening another page. Institutional logos retain their original proportions and colors. The header and methods use a coordinated set of illustrated SVG icons. Local artwork on About, Research and Contact gives visual context. Each image is decorative and has empty alternative text. Adjacent text identifies each method.
 
 ## Public projects
 
