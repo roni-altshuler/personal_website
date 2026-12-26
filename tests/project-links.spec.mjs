@@ -146,7 +146,7 @@ test('recruiter overview keeps identity, research and contact visible on laptops
     await expect(page.locator('.home-note')).toContainText('coffee shop');
   }
   await page.goto('/research');
-  await expect(page.locator('#technion-phd')).toContainText('Second-year PhD student');
+  await expect(page.locator('#technion-phd')).toHaveAccessibleName('PhD Candidate, Ron-Harel Lab');
   await expect(page.locator('#technion-phd')).toContainText('earlier experience in spatial analysis');
 });
 

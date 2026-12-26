@@ -1,6 +1,6 @@
 # Interaction Design
 
-The home page prioritizes identity, current work, contact and institutional experience. Indigo marks controls and selected text on warm, light backgrounds. Pale lavender groups related methods. Inter is served locally for headlines, paragraphs and controls. The opening section presents the name, field and portrait. About and Research give the current PhD year.
+The home page prioritizes identity, current work, contact and institutional experience. Indigo marks controls and selected text on warm, light backgrounds. Pale lavender groups related methods. Inter is served locally for headlines, paragraphs and controls. The opening section presents the name, field and portrait. About and Research identify Roni as a PhD Candidate.
 
 ## Reading and navigation
 
