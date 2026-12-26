@@ -45,7 +45,7 @@ test('affiliations and contact links show hover rings and support keyboard activ
 test('motion preferences stop transitions without removing focus or hover cues', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Preference changes are checked on desktop.');
   await ready(page, '/projects');
-  const card = page.locator('#motorsportverse');
+  const card = page.locator('#f1_predictions');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(card).toHaveCSS('transition-duration', '0s');
   await checkStaticCue(page, card);
