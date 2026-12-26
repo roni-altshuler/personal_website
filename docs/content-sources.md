@@ -10,9 +10,17 @@ Research entries describe individual contributions and methods. Quantitative per
 
 ## Public Software
 
-Project descriptions and links are maintained in `src/data/projects.js`. Each repository’s README documents the methods and any reported figures. Gridiron includes NFL and college football. Historical evaluations and saved predictions are separate. March Lab distinguishes actual matchups from advancing earlier picks through a bracket. Tennis Predictor uses synthetic data only. GitHub counts and push dates come from `src/data/repositories.js`.
+Project descriptions and links are maintained in `src/data/projects.js`. Verify public features against the deployed app and check methods in the repository. GitHub counts and push dates come from `src/data/repositories.js`.
 
-[RaceIQ (Formula 1)](https://github.com/roni-altshuler/f1_predictions) uses estimated elevation profiles, a fictional replay and an illustrative pit strategy comparison. The old `/projects#motorsportverse` bookmark lands on the same card as `/projects#f1_predictions`.
+- [Diamond](https://github.com/roni-altshuler/mlb_predictor) covers the 26 regular-season games between the Yankees and Red Sox in 2024 and 2025. Prior form uses results through two days before each game.
+- [Blue Line](https://github.com/roni-altshuler/nhl_predictor) covers 2,713 NHL regular-season and playoff games in 2017-18 and 2018-19. Both archives show historical results without live forecasts.
+- [Hardwood](https://github.com/roni-altshuler/nba_predictor) shows leaders for all five games of the 2026 NBA Finals. The December 2026 Knicks and Spurs roster snapshots are separate from the Finals lineups.
+- [Gridiron](https://github.com/roni-altshuler/nfl_predictor) distinguishes confirmed Week 17 kickoffs from unassigned Week 18 starts. Shared forecast links check the requested game and kickoff. Schedule changes do not establish a new accuracy record.
+- [Pitchverse](https://github.com/roni-altshuler/soccer_predictor) includes seven German match sheets covering 207 players. Only the Köln vs. Bayern match includes a shot map.
+
+March Lab distinguishes actual matchups from advancing earlier picks through a bracket. Tennis Predictor uses synthetic data only.
+
+[RaceIQ (Formula 1)](https://github.com/roni-altshuler/f1_predictions) covers the 2026 Austrian and Italian Grands Prix. It pairs results, tyre notes and scheduled session times in local time and UTC with circuit maps and estimated surface elevations for Spielberg and Monza. It offers no live timing or verified winner forecasts. The old `/projects#motorsportverse` bookmark lands on the same card as `/projects#f1_predictions`.
 
 The prior screenshot collection remains archived with its provenance in `public/projects/README.md`. Cards use a GitHub mark and text. The seven original SVGs in `public/illustrations/` are decorative. The bench setup, cell outlines and computational displays are conceptual diagrams. They contain no experimental data or unpublished figures. Earlier WebPs remain available at their original paths.
 
