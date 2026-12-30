@@ -1,0 +1,118 @@
+name: Publish portfolio to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full 40-character commit SHA reviewed on main
+        type: string
+        required: true
+      deploy:
+        description: Publish the reviewed portfolio to the public project site
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PUBLIC_REPO: https://github.com/roni-altshuler/personal_website.git
+  SITE_URL: https://roni-altshuler.github.io/personal_website/
+  MANIFEST_SHA256: 09d208b92df0ba09b298f12a813ac772fbb7542d99781b51ca5d562a43eb444b
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_TERMINAL_PROMPT: '0'
+
+jobs:
+  prepare:
+    if: github.repository == 'roni-altshuler/personal_website' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      home_sha256: ${{ steps.package.outputs.home_sha256 }}
+    steps:
+      - name: Check out only the reviewed public main revision
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          git init -q
+          git fetch --no-tags --depth=1 "$PUBLIC_REPO" refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          # The snapshot comes from 64ebf74e79581f33e50ef6ef76677cdd983b0168.
+          test "$(git rev-parse HEAD:src)" = 0a9b277d8c9b98c1b8c0ace1266668c3b5ace427
+          test "$(git rev-parse HEAD:public)" = 09742836773672b4680266db5500148eba0eb03d
+          test "$(git rev-parse HEAD:vercel.json)" = 87056607badcfceb2dddb95864942180b10c438f
+
+      - name: Isolate the reviewed static files and verify their bytes
+        id: package
+        run: |
+          set -euo pipefail
+          printf '%s  github-pages/manifest.sha256\n' "$MANIFEST_SHA256" | sha256sum --check
+          python3 github-pages/package.py "$RUNNER_TEMP/public"
+          cd "$RUNNER_TEMP/public"
+          test -z "$(find . ! -type f ! -type d -print -quit)"
+          sha256sum --strict --check "$GITHUB_WORKSPACE/github-pages/manifest.sha256"
+          test "$(find . -type f | wc -l)" = "$(wc -l < "$GITHUB_WORKSPACE/github-pages/manifest.sha256")"
+          echo "home_sha256=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload only this run's verified site
+        if: inputs.deploy
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    needs: prepare
+    if: inputs.deploy && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Stop if main moved or the destination is not the public project site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code "$PUBLIC_REPO" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e --arg site "$SITE_URL" '
+            .build_type == "workflow" and .public == true and .cname == null and
+            .https_enforced == true and .html_url == $site'
+
+      - name: Publish this run's artifact
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages
+
+      - name: Verify the signed-out project homepage
+        env:
+          DEPLOYED_URL: ${{ steps.publish.outputs.page_url }}
+          HOME_SHA256: ${{ needs.prepare.outputs.home_sha256 }}
+        run: |
+          set -euo pipefail
+          test "${DEPLOYED_URL%/}/" = "$SITE_URL"
+          for attempt in {1..6}; do
+            if status=$(curl --disable --silent --show-error --fail --proto '=https' \
+              --connect-timeout 5 --max-time 10 --max-filesize 100000 \
+              --header 'Cache-Control: no-cache' --output served.html \
+              --write-out '%{http_code}' "$SITE_URL") &&
+              test "$status" = 200 &&
+              printf '%s  served.html\n' "$HOME_SHA256" | sha256sum --check; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Verify the live site before any further release action."
+          exit 1
