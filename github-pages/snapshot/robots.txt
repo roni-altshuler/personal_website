@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /personal_website/
+Disallow: /personal_website/api/
+Sitemap: https://roni-altshuler.github.io/personal_website/sitemap.xml
