@@ -1,31 +1,35 @@
-# Portfolio snapshot for GitHub Pages
+# Portable portfolio for GitHub Pages
 
-This emergency copy is scoped to `/personal_website/` on the owner's GitHub Pages host. The source is the reviewed Next.js build of `64ebf74e79581f33e50ef6ef76677cdd983b0168`. A normal push or pull request cannot publish it. Leave the existing domain and Vercel project in place until a separate migration decision.
+The same approved pages can load at the repository path and the domain root. The frozen input is the reviewed Next.js build of `64ebf74e79581f33e50ef6ef76677cdd983b0168`. Normal pushes and PRs cannot publish either version. The original 38-file emergency package and manifest remain intact.
 
-## Check locally
+## Two publication profiles
 
-Use a fresh temporary directory to keep the deployment separate from the repository.
+| Profile | Allowed Pages destination | Discovery |
+| --- | --- | --- |
+| `project` | The HTTPS project URL, with no custom domain | Transition copy. All pages use `noindex, follow` and the five main pages have www canonicals. Social cards and the temporary sitemap use the project URL. |
+| `www` | The HTTPS root of `www.ronialtshuler.com` after the transition homepage is verified | Five indexable www pages. Canonicals, sitemap, portrait and social images use www. Aliases, redirects and the 404 remain excluded from indexing. |
+
+Normal navigation and assets use relative URLs. CSS resolves fonts from its own directory. Old file paths remain available for cached documents. The packager generates a second set of paths under `personal_website/` so an incoming project URL can retain its prefix. The recovery pages use fixed relative destinations and preserve query strings and fragments. With JavaScript off, they render the full content. The 404 uses same-origin paths that work even on deeply nested URLs. No individual project assets or data feeds are fetched at runtime.
+
+## Local review
+
+Run from the repository root in a clean checkout. Use a new directory for each run.
 
 ```sh
 directory=$(mktemp -d)
-python3 github-pages/package.py "$directory/personal_website"
-(cd "$directory/personal_website" && sha256sum --check -) < github-pages/manifest.sha256
-python3 -m http.server 8080 --bind 127.0.0.1 --directory "$directory"
+python3 -B github-pages/portable.py project "$directory/public/personal_website"
+python3 -B github-pages/portable.py www "$directory/www"
+python3 -m http.server 8080 --bind 127.0.0.1 --directory "$directory/public"
 ```
 
-Open `http://127.0.0.1:8080/personal_website/`. Check all five pages, reload the education and project bookmarks, and open `404.html` to test the return link. Check keyboard and touch navigation, the approved portrait crop, copy email, all nine repository links and the no-JavaScript experience. Check a genuinely missing URL on Pages after publishing.
+Open `http://127.0.0.1:8080/personal_website/`. Repeat with the same server pointed at `"$directory/public/personal_website"` and then `"$directory/www"`, visiting `http://127.0.0.1:8080/`. Test touch, keyboard, direct routes, education and project bookmarks, old links, 404 recovery, the portrait and all nine GitHub buttons. A plain Python server needs a custom 404 handler to exercise real missing requests.
 
-## Source and limits
+The frozen content and public GitHub response are unchanged. Use `api/github.json` for JSON MIME. Directory paths use trailing slashes. Client-side redirects and no-script links replace server-side permanent redirects. Pages cannot reproduce the application's custom HTTP headers. Refresh the reviewed input, source pins and both output hashes together after any future change. Review the migration gate again before regular post-cutover updates.
 
-The package combines only files in the pinned manifest. HTML comes from prerendered pages, with project-prefixed links, local images and fonts, and small scripts for navigation, copying and redirects. The snapshot excludes Next.js runtime code, analytics and server functions. The existing project metadata is static. Both `api/github/` and `api/github.json` contain the same public response. Use the latter for the JSON content type.
+## Controlled handoff
 
-Directory URLs use trailing slashes. Legacy routes use client-side redirects with a plain link and a no-script fallback. Pages cannot reproduce custom response headers or permanent HTTP redirects. The temporary site uses `noindex, follow` with the original canonical URLs. Its sitemap lists project URLs. Do not submit that sitemap or point this package at a root domain.
-
-To update, build the reviewed application locally, regenerate and review the snapshot against the actual site, then refresh the manifest, its workflow digest and the source tree pins together. The publication job deliberately has no dependency install, application build or data refresh. It aborts on drift in the pinned sources or output files.
-
-## Release and rollback
-
-1. Review the exact main commit and its Website checks. After authorization, choose **GitHub Actions** under this repository's Pages settings. Keep the custom domain empty and HTTPS enabled. Restrict the `github-pages` environment to main. Confirm that both pinned Pages actions are allowed.
-2. Run **Publish portfolio to GitHub Pages** on main with its full approved SHA. The default only verifies the package. Set `deploy` to true only for an approved release. The workflow checks main again before deployment and verifies the served homepage. Never retry a failed publish without first checking the deployed state.
-3. Verify HTTPS, the homepage hash, direct routes, bookmarks, the 404, artwork, navigation and outbound links in a signed-out browser. Check the five sibling project URLs before advertising any change.
-4. If the first release fails, unpublish this project's Pages site. For later rollback, restore the last verified snapshot and its matching source pins through review, then dispatch the reviewed main revision. No DNS changes are part of this procedure.
+1. Verify the exact reviewed main revision, passing checks, action allowlist, main-only environment and independent recovery access. The manual workflow defaults to verification only. Only an approved dispatch with `deploy` enabled publishes.
+2. First publish `project` on this repository with no custom domain. Confirm its served hash, mobile navigation and deep links. Verify all five sibling project URLs separately. Do not use the original path-only package at a root.
+3. Obtain separate approval and verify domain ownership, DNS records and rollback readiness. Bind www only to this project. A project URL can start redirecting as soon as the domain is set. The dual paths address URL resolution, not DNS or certificate delays. Do not proceed if the current site and an independent fallback cannot cover that interval.
+4. After the DNS change, verify both TLS certificates, apex-to-www redirects, the transition homepage hash on www, old bookmarks and sibling sites. Enable HTTPS enforcement when available. Only then authorize `www` on the reviewed SHA. The workflow refuses any other hostname and requires the transition homepage bytes before publishing. Recheck the signed-out site, sitemap, metadata and all routes before announcing the new location.
+5. If a release outcome is uncertain, inspect it before another dispatch. During a domain reversal, restore DNS only to a healthy origin. Leave domain bindings in place until caches expire. Once DNS is clear and the project domain is removed, the `project` profile can serve the project URL again. Never leave DNS pointing to an unbound site.

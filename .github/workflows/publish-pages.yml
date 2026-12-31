@@ -7,8 +7,14 @@ on:
         description: Full 40-character commit SHA reviewed on main
         type: string
         required: true
+      profile:
+        description: Use project for the transition, www only after HTTPS and domain verification
+        type: choice
+        required: true
+        default: project
+        options: [project, www]
       deploy:
-        description: Publish the reviewed portfolio to the public project site
+        description: Publish the reviewed portfolio to the selected Pages destination
         type: boolean
         required: true
         default: false
@@ -20,7 +26,10 @@ concurrency:
 
 env:
   PUBLIC_REPO: https://github.com/roni-altshuler/personal_website.git
-  SITE_URL: https://roni-altshuler.github.io/personal_website/
+  PROFILE: ${{ inputs.profile }}
+  SITE_URL: ${{ inputs.profile == 'www' && 'https://www.ronialtshuler.com/' || 'https://roni-altshuler.github.io/personal_website/' }}
+  PROJECT_HASH: 6e2c069e98e541919e271595772b3ee8daa2d1c8c3483a388a1ddc31e40f74b0
+  WWW_HASH: 186b6795e16213914785d55e3a02012925c25cb7683d34fb123c4ec1eb24e5a1
   MANIFEST_SHA256: 09d208b92df0ba09b298f12a813ac772fbb7542d99781b51ca5d562a43eb444b
   GIT_LFS_SKIP_SMUDGE: '1'
   GIT_TERMINAL_PROMPT: '0'
@@ -53,11 +62,16 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s  github-pages/manifest.sha256\n' "$MANIFEST_SHA256" | sha256sum --check
-          python3 github-pages/package.py "$RUNNER_TEMP/public"
+          case "$PROFILE" in
+            project) expected="$PROJECT_HASH" ;;
+            www) expected="$WWW_HASH" ;;
+            *) exit 1 ;;
+          esac
+          python3 -B github-pages/portable.py "$PROFILE" "$RUNNER_TEMP/public"
           cd "$RUNNER_TEMP/public"
           test -z "$(find . ! -type f ! -type d -print -quit)"
-          sha256sum --strict --check "$GITHUB_WORKSPACE/github-pages/manifest.sha256"
-          test "$(find . -type f | wc -l)" = "$(wc -l < "$GITHUB_WORKSPACE/github-pages/manifest.sha256")"
+          find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/output.sha256"
+          printf '%s  %s\n' "$expected" "$RUNNER_TEMP/output.sha256" | sha256sum --check
           echo "home_sha256=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Upload only this run's verified site
@@ -80,15 +94,27 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - name: Stop if main moved or the destination is not the public project site
+      - name: Stop if main moved or the Pages destination changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(git ls-remote --exit-code "$PUBLIC_REPO" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e --arg site "$SITE_URL" '
-            .build_type == "workflow" and .public == true and .cname == null and
-            .https_enforced == true and .html_url == $site'
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e --arg site "$SITE_URL" --arg profile "$PROFILE" '
+            .build_type == "workflow" and .public == true and .https_enforced == true and
+            .html_url == $site and (
+              ($profile == "project" and .cname == null and $site == "https://roni-altshuler.github.io/personal_website/") or
+              ($profile == "www" and .cname == "www.ronialtshuler.com" and $site == "https://www.ronialtshuler.com/")
+            )'
+          if test "$PROFILE" = www; then
+            # Require the tested transition homepage at the custom host, over valid HTTPS.
+            status=$(curl --disable --silent --show-error --fail --proto '=https' \
+              --connect-timeout 5 --max-time 10 --max-filesize 100000 \
+              --header 'Cache-Control: no-cache' --output current.html \
+              --write-out '%{http_code}' "$SITE_URL")
+            test "$status" = 200
+            printf '%s  current.html\n' 1eafa54960c984358204f3d2df4f10b8206200ab62a84440043a2ff046bb258e | sha256sum --check
+          fi
 
       - name: Publish this run's artifact
         id: publish
@@ -96,7 +122,7 @@ jobs:
         with:
           artifact_name: github-pages
 
-      - name: Verify the signed-out project homepage
+      - name: Verify the signed-out homepage
         env:
           DEPLOYED_URL: ${{ steps.publish.outputs.page_url }}
           HOME_SHA256: ${{ needs.prepare.outputs.home_sha256 }}
